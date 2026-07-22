@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY-AI-TOOLS | Discover Powerful AI Tools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #00f0ff; --secondary: #7000ff; --accent: #ff00a0;
+            --dark: #0a0a1a; --darker: #050510;
+            --glass: rgba(255,255,255,0.05); --glass-border: rgba(255,255,255,0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker); color: #fff;
+            overflow-x: hidden; min-height: 100vh;
+        }
+        #neural-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: 0; pointer-events: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+        .navbar {
+            position: fixed; top: 0; width: 100%; padding: 15px 40px;
+            background: rgba(5,5,16,0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border); z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled { padding: 10px 40px; background: rgba(5,5,16,0.95); }
+        .logo {
+            font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            text-shadow: 0 0 30px rgba(0,240,255,0.3);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        @keyframes logoGlow { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.3)} }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.7); text-decoration: none; font-weight: 500;
+            font-size: 0.95rem; transition: all 0.3s ease; position: relative;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; z-index: 1; padding: 120px 40px 80px; text-align: center;
+        }
+        .hero-content { max-width: 900px; }
+        .hero-badge {
+            display: inline-block; padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(0,240,255,0.1), rgba(112,0,255,0.1));
+            border: 1px solid var(--glass-border); border-radius: 50px;
+            font-size: 0.85rem; color: var(--primary); margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 4rem; font-weight: 900;
+            line-height: 1.1; margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: titleReveal 1.5s ease-out;
+        }
+        @keyframes titleReveal { from{opacity:0;transform:translateY(50px)} to{opacity:1;transform:translateY(0)} }
+        .hero p {
+            font-size: 1.2rem; color: rgba(255,255,255,0.7); line-height: 1.8;
+            margin-bottom: 40px; animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        .hero-buttons {
+            display: flex; gap: 20px; justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        .btn {
+            padding: 15px 40px; border-radius: 50px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 10px; border: none;
+            position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff; box-shadow: 0 10px 40px rgba(0,240,255,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 50px rgba(0,240,255,0.5); }
+        .btn-secondary {
+            background: transparent; color: #fff; border: 2px solid var(--glass-border);
+        }
+        .btn-secondary:hover { border-color: var(--primary); background: rgba(0,240,255,0.05); }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn:hover::before { left: 100%; }
+        .stats-bar {
+            display: flex; justify-content: center; gap: 60px; padding: 40px;
+            background: linear-gradient(180deg, transparent, rgba(0,240,255,0.03));
+            border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+            position: relative; z-index: 1;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .stat-label { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 5px; }
+        .section {
+            position: relative; z-index: 1; padding: 100px 40px;
+            max-width: 1400px; margin: 0 auto;
+        }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section-header p { color: rgba(255,255,255,0.6); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        .about-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; margin-top: 50px;
+        }
+        .about-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 40px 30px; text-align: center;
+            transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .about-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transform: scaleX(0); transition: transform 0.4s ease;
+        }
+        .about-card:hover::before { transform: scaleX(1); }
+        .about-card:hover {
+            transform: translateY(-10px); border-color: rgba(0,240,255,0.3);
+            box-shadow: 0 20px 60px rgba(0,240,255,0.1);
+        }
+        .about-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .about-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; margin-bottom: 15px; color: #fff; }
+        .about-card p { color: rgba(255,255,255,0.6); line-height: 1.7; font-size: 0.95rem; }
+        .benefits-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+        }
+        .benefits-visual { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; }
+        .orbit-container { position: relative; width: 400px; height: 400px; }
+        .orbit-center {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 120px; height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900;
+            box-shadow: 0 0 60px rgba(0,240,255,0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 60px rgba(0,240,255,0.4)} 50%{box-shadow:0 0 100px rgba(0,240,255,0.7)} }
+        .orbit-ring {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            border: 1px solid rgba(0,240,255,0.2); border-radius: 50%;
+        }
+        .orbit-ring-1 { width: 200px; height: 200px; }
+        .orbit-ring-2 { width: 280px; height: 280px; }
+        .orbit-ring-3 { width: 360px; height: 360px; }
+        .benefits-list { display: flex; flex-direction: column; gap: 25px; }
+        .benefit-item {
+            display: flex; gap: 20px; align-items: flex-start;
+            padding: 25px; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 15px; transition: all 0.3s ease;
+        }
+        .benefit-item:hover { border-color: rgba(0,240,255,0.3); transform: translateX(10px); }
+        .benefit-number {
+            font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700;
+            color: var(--primary); min-width: 40px;
+        }
+        .benefit-content h3 { font-size: 1.1rem; margin-bottom: 8px; color: #fff; }
+        .benefit-content p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; }
+        .top-picks-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+        }
+        .top-pick-card {
+            background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(112,0,255,0.05));
+            border: 1px solid rgba(0,240,255,0.2); border-radius: 20px; padding: 30px;
+            position: relative; overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+        }
+        .top-pick-card::after {
+            content: ''; position: absolute; top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,240,255,0.1), transparent 70%);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .top-pick-card:hover::after { opacity: 1; }
+        .top-pick-card:hover {
+            transform: translateY(-5px); border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(0,240,255,0.15);
+        }
+        .top-pick-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            padding: 5px 15px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+        }
+        .top-pick-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .top-pick-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; margin-bottom: 10px; }
+        .top-pick-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+        .top-pick-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .top-pick-tag {
+            padding: 4px 12px; background: rgba(0,240,255,0.1);
+            border: 1px solid rgba(0,240,255,0.2); border-radius: 20px;
+            font-size: 0.75rem; color: var(--primary);
+        }
+        .categories-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;
+        }
+        .category-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 30px; cursor: pointer;
+            transition: all 0.4s ease; position: relative; overflow: hidden;
+            min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .category-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(112,0,255,0.05));
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .category-card:hover::before { opacity: 1; }
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02); border-color: rgba(0,240,255,0.3);
+            box-shadow: 0 25px 80px rgba(0,240,255,0.1);
+        }
+        .category-icon { font-size: 2.5rem; margin-bottom: 15px; position: relative; z-index: 1; }
+        .category-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; margin-bottom: 10px; position: relative; z-index: 1; }
+        .category-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.5; position: relative; z-index: 1; }
+        .category-count {
+            display: inline-flex; align-items: center; gap: 5px; margin-top: 15px;
+            padding: 6px 15px; background: rgba(0,240,255,0.1); border-radius: 20px;
+            font-size: 0.8rem; color: var(--primary); position: relative; z-index: 1;
+        }
+        .category-arrow {
+            position: absolute; bottom: 25px; right: 25px; font-size: 1.5rem;
+            color: var(--primary); opacity: 0; transform: translateX(-10px);
+            transition: all 0.3s ease; z-index: 1;
+        }
+        .category-card:hover .category-arrow { opacity: 1; transform: translateX(0); }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5,5,16,0.9); backdrop-filter: blur(20px); z-index: 2000;
+            display: none; align-items: center; justify-content: center;
+            padding: 20px; opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content {
+            background: linear-gradient(135deg, #0f0f2a, #1a1a3e);
+            border: 1px solid var(--glass-border); border-radius: 25px;
+            width: 100%; max-width: 1200px; max-height: 90vh; overflow: hidden;
+            display: flex; flex-direction: column;
+            transform: scale(0.9); transition: transform 0.3s ease;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-header {
+            padding: 30px 40px; border-bottom: 1px solid var(--glass-border);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.2);
+        }
+        .modal-header h2 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.8rem;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .modal-close {
+            width: 45px; height: 45px; border-radius: 50%; background: var(--glass);
+            border: 1px solid var(--glass-border); color: #fff; font-size: 1.5rem;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-close:hover {
+            background: rgba(255,0,0,0.2); border-color: rgba(255,0,0,0.5); transform: rotate(90deg);
+        }
+        .modal-body { padding: 30px 40px; overflow-y: auto; flex: 1; }
+        .tools-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;
+        }
+        .tool-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 15px; padding: 25px 20px; text-align: center;
+            transition: all 0.3s ease; cursor: pointer;
+            text-decoration: none; color: #fff; display: block;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px); border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0,240,255,0.15);
+        }
+        .tool-logo {
+            width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 5px 20px rgba(0,240,255,0.3);
+        }
+        .tool-card h4 { font-size: 1rem; margin-bottom: 8px; font-weight: 600; }
+        .tool-card p { color: rgba(255,255,255,0.5); font-size: 0.8rem; line-height: 1.5; }
+        .tool-visit {
+            display: inline-flex; align-items: center; gap: 5px; margin-top: 12px;
+            padding: 6px 16px; background: rgba(0,240,255,0.1);
+            border: 1px solid rgba(0,240,255,0.2); border-radius: 20px;
+            font-size: 0.75rem; color: var(--primary); transition: all 0.3s ease;
+        }
+        .tool-card:hover .tool-visit { background: var(--primary); color: #000; }
+        .search-container { max-width: 600px; margin: 0 auto 50px; position: relative; }
+        .search-input {
+            width: 100%; padding: 18px 25px 18px 55px; background: var(--glass);
+            border: 1px solid var(--glass-border); border-radius: 50px;
+            color: #fff; font-size: 1rem; font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease; outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 30px rgba(0,240,255,0.1); }
+        .search-input::placeholder { color: rgba(255,255,255,0.4); }
+        .search-icon {
+            position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+            font-size: 1.2rem; color: rgba(255,255,255,0.4);
+        }
+        .footer {
+            position: relative; z-index: 1; padding: 60px 40px 30px;
+            border-top: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.3));
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 20px;
+        }
+        .footer p { color: rgba(255,255,255,0.5); margin-bottom: 30px; }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--primary); }
+        .footer-bottom {
+            border-top: 1px solid var(--glass-border); padding-top: 20px;
+            color: rgba(255,255,255,0.3); font-size: 0.85rem;
+        }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .stats-bar { flex-direction: column; gap: 30px; }
+            .benefits-container { grid-template-columns: 1fr; }
+            .benefits-visual { display: none; }
+            .section { padding: 60px 20px; }
+            .modal-header { padding: 20px; }
+            .modal-body { padding: 20px; }
+            .tools-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        }
+    </style>
+<!--<base target="_blank">--><!--<base href="." target="_blank">--><base href="." target="_blank">
+<!--<base target="_blank">--><base href="." target="_blank">
+</head>
+<body>
+    <canvas id="neural-canvas" width="728" height="664"></canvas>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="logo">MY-AI-TOOLS</div>
+        <ul class="nav-links">
+            <li><a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#about">About</a></li>
+            <li><a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#benefits">Benefits</a></li>
+            <li><a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#top-picks">Top Picks</a></li>
+            <li><a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#categories">Categories</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 2026 AI Tool Directory</div>
+            <h1>Discover 800+ AI Tools<br>Across 40 Categories</h1>
+            <p>MY-AI-TOOLS is your ultimate gateway to the world of artificial intelligence. Explore, compare, and access the most powerful AI tools organized by category.</p>
+            <div class="hero-buttons">
+                <a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#categories" class="btn btn-primary">Explore Categories →</a>
+                <a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+    <div class="stats-bar">
+        <div class="stat-item"><div class="stat-number">40+</div><div class="stat-label">Categories</div></div>
+        <div class="stat-item"><div class="stat-number">800+</div><div class="stat-label">AI Tools</div></div>
+        <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Free Access</div></div>
+        <div class="stat-item"><div class="stat-number">2026</div><div class="stat-label">Latest Reviews</div></div>
+    </div>
+    <section class="section" id="about">
+        <div class="section-header fade-in">
+            <h2>What is MY-AI-TOOLS?</h2>
+            <p>Your comprehensive AI tool discovery platform designed to help you find the perfect AI solution for any task</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card fade-in"><span class="about-icon">🔍</span><h3>Smart Discovery</h3><p>Browse through 40 carefully curated categories covering every aspect of AI technology. From writing and design to coding and healthcare.</p></div>
+            <div class="about-card fade-in"><span class="about-icon">⚡</span><h3>Instant Access</h3><p>Click any tool to open it directly in your browser. No sign-ups, no paywalls, no friction. We connect you straight to the source.</p></div>
+            <div class="about-card fade-in"><span class="about-icon">📊</span><h3>Curated Selection</h3><p>Each category features 15-20 hand-picked tools based on 2026 market reviews, user ratings, and expert recommendations.</p></div>
+            <div class="about-card fade-in"><span class="about-icon">🎯</span><h3>Task-Focused</h3><p>Whether you're a marketer, developer, designer, or entrepreneur — find AI tools tailored to your specific workflow and industry.</p></div>
+            <div class="about-card fade-in"><span class="about-icon">🔄</span><h3>Always Updated</h3><p>Our directory is continuously updated with the latest AI innovations, ensuring you never miss out on cutting-edge technology.</p></div>
+            <div class="about-card fade-in"><span class="about-icon">💎</span><h3>Free Forever</h3><p>Access all tools and categories completely free. We believe AI discovery should be accessible to everyone, everywhere.</p></div>
+        </div>
+    </section>
+    <section class="section" id="benefits">
+        <div class="section-header fade-in">
+            <h2>Benefits &amp; Advantages</h2>
+            <p>Why thousands of professionals choose MY-AI-TOOLS for their AI discovery needs</p>
+        </div>
+        <div class="benefits-container">
+            <div class="benefits-visual">
+                <div class="orbit-container">
+                    <div class="orbit-ring orbit-ring-1"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <div class="orbit-ring orbit-ring-3"></div>
+                    <div class="orbit-center">AI</div>
+                </div>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item fade-in"><span class="benefit-number">01</span><div class="benefit-content"><h3>Save Hours of Research</h3><p>Instead of searching across dozens of websites, find all AI tools in one organized directory with clear categorization.</p></div></div>
+                <div class="benefit-item fade-in"><span class="benefit-number">02</span><div class="benefit-content"><h3>Compare &amp; Choose Wisely</h3><p>See 15-20 alternatives in each category side by side, making it easy to find the perfect fit for your needs and budget.</p></div></div>
+                <div class="benefit-item fade-in"><span class="benefit-number">03</span><div class="benefit-content"><h3>Stay Ahead of Trends</h3><p>Discover emerging AI tools before they go mainstream. Be the first to leverage new technology in your field.</p></div></div>
+                <div class="benefit-item fade-in"><span class="benefit-number">04</span><div class="benefit-content"><h3>Zero Learning Curve</h3><p>Simple, intuitive interface. No complex onboarding — just click, explore, and start using AI tools immediately.</p></div></div>
+                <div class="benefit-item fade-in"><span class="benefit-number">05</span><div class="benefit-content"><h3>Cross-Domain Coverage</h3><p>From creative arts to enterprise operations, our 40 categories span the entire AI ecosystem — nothing is left out.</p></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="top-picks">
+        <div class="section-header fade-in">
+            <h2>🔥 Powerful All-in-One AI Tools</h2>
+            <p>These versatile AI platforms can handle multiple tasks across different domains</p>
+        </div>
+        <div class="top-picks-grid" id="top-picks-grid">
+                <div class="top-pick-card" onclick="window.open(&#39;https://chat.openai.com&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🤖</span>
+                    <h3>ChatGPT</h3>
+                    <p>The most versatile AI assistant for any task — writing, coding, research, analysis, and creative brainstorming.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Chat</span><span class="top-pick-tag">Coding</span><span class="top-pick-tag">Research</span><span class="top-pick-tag">Writing</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://claude.ai&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🧠</span>
+                    <h3>Claude</h3>
+                    <p>Exceptional at long-form content, deep reasoning, and document analysis with industry-leading context windows.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Writing</span><span class="top-pick-tag">Analysis</span><span class="top-pick-tag">Coding</span><span class="top-pick-tag">Research</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://midjourney.com&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🎨</span>
+                    <h3>Midjourney V7</h3>
+                    <p>The gold standard for AI art generation with stunning artistic quality and photorealistic outputs.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Image Gen</span><span class="top-pick-tag">Art</span><span class="top-pick-tag">Design</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://github.com/features/copilot&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">💻</span>
+                    <h3>GitHub Copilot</h3>
+                    <p>The enterprise standard for AI coding assistance with IP indemnity and deep IDE integration.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Coding</span><span class="top-pick-tag">Development</span><span class="top-pick-tag">Enterprise</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://notion.so&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">📝</span>
+                    <h3>Notion AI</h3>
+                    <p>All-in-one workspace with AI writing, summarization, and knowledge management built right in.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Productivity</span><span class="top-pick-tag">Writing</span><span class="top-pick-tag">Notes</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://canva.com&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🖼️</span>
+                    <h3>Canva AI</h3>
+                    <p>Design anything with AI — from social posts to presentations, with Magic Design and AI image generation.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Design</span><span class="top-pick-tag">Image Gen</span><span class="top-pick-tag">Marketing</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://elevenlabs.io&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🔊</span>
+                    <h3>ElevenLabs</h3>
+                    <p>The best AI voice synthesis and cloning technology for professional-grade audio content.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Voice</span><span class="top-pick-tag">TTS</span><span class="top-pick-tag">Audio</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://runwayml.com&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🎬</span>
+                    <h3>Runway</h3>
+                    <p>Professional AI video generation and editing with advanced creative controls and model flexibility.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Video</span><span class="top-pick-tag">Editing</span><span class="top-pick-tag">Creative</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://zapier.com&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">⚡</span>
+                    <h3>Zapier</h3>
+                    <p>Connect 7,000+ apps with AI-powered automation workflows that save hours every day.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Automation</span><span class="top-pick-tag">Productivity</span><span class="top-pick-tag">Integration</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://grammarly.com&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">✅</span>
+                    <h3>Grammarly</h3>
+                    <p>The world's most trusted AI writing assistant for grammar, style, tone, and clarity improvements.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Writing</span><span class="top-pick-tag">Grammar</span><span class="top-pick-tag">Editing</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://synthesia.io&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">👤</span>
+                    <h3>Synthesia</h3>
+                    <p>Create professional AI avatar videos in minutes — perfect for training, marketing, and communications.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Avatars</span><span class="top-pick-tag">Video</span><span class="top-pick-tag">Enterprise</span>
+                    </div>
+                </div>
+            
+                <div class="top-pick-card" onclick="window.open(&#39;https://perplexity.ai&#39;, &#39;_blank&#39;)">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">🔍</span>
+                    <h3>Perplexity AI</h3>
+                    <p>AI search engine that provides cited, accurate answers from real-time web sources.</p>
+                    <div class="top-pick-tags">
+                        <span class="top-pick-tag">Search</span><span class="top-pick-tag">Research</span><span class="top-pick-tag">Chat</span>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <section class="section" id="categories">
+        <div class="section-header fade-in">
+            <h2>Explore 40 AI Categories</h2>
+            <p>Click any category to discover 15-20 powerful AI tools handpicked for your needs</p>
+        </div>
+        <div class="search-container fade-in">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="category-search" placeholder="Search categories...">
+        </div>
+        <div class="categories-grid" id="categories-grid">
+                <div class="category-card" onclick="openModal(1)">
+                    <div>
+                        <span class="category-icon">💬</span>
+                        <h3>General AI Chatbots</h3>
+                        <p>Versatile AI assistants for conversation, research, coding, and brainstorming</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(2)">
+                    <div>
+                        <span class="category-icon">✍️</span>
+                        <h3>Copywriting &amp; Marketing</h3>
+                        <p>AI-powered copywriting, ad creation, and marketing automation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(3)">
+                    <div>
+                        <span class="category-icon">🔍</span>
+                        <h3>SEO &amp; Content Optimization</h3>
+                        <p>AI tools for search engine optimization, content grading, and keyword research</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(4)">
+                    <div>
+                        <span class="category-icon">📝</span>
+                        <h3>Grammar &amp; Style Editing</h3>
+                        <p>AI-powered grammar checking, style improvement, and proofreading tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(5)">
+                    <div>
+                        <span class="category-icon">🎤</span>
+                        <h3>Transcription &amp; Captioning</h3>
+                        <p>AI transcription, meeting notes, and video captioning solutions</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(6)">
+                    <div>
+                        <span class="category-icon">🌐</span>
+                        <h3>Translation &amp; Localization</h3>
+                        <p>AI translation, localization, and multilingual content tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(7)">
+                    <div>
+                        <span class="category-icon">🎨</span>
+                        <h3>Image Generation</h3>
+                        <p>AI art generators, image creators, and visual design tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(8)">
+                    <div>
+                        <span class="category-icon">✂️</span>
+                        <h3>Image Editing &amp; Manipulation</h3>
+                        <p>AI photo editors, background removers, and image enhancement tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(9)">
+                    <div>
+                        <span class="category-icon">🎬</span>
+                        <h3>Video Generation</h3>
+                        <p>AI text-to-video, animation, and creative video production tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(10)">
+                    <div>
+                        <span class="category-icon">🎞️</span>
+                        <h3>Video Editing &amp; Production</h3>
+                        <p>AI-powered video editing, color grading, and production software</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(11)">
+                    <div>
+                        <span class="category-icon">👤</span>
+                        <h3>Virtual Avatars &amp; Actors</h3>
+                        <p>AI avatar creators, digital humans, and virtual presenter tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(12)">
+                    <div>
+                        <span class="category-icon">🎵</span>
+                        <h3>Music &amp; Audio Generation</h3>
+                        <p>AI music composers, sound effect generators, and audio creation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(13)">
+                    <div>
+                        <span class="category-icon">🔊</span>
+                        <h3>Voice Synthesis (TTS)</h3>
+                        <p>Text-to-speech, voice cloning, and AI narration tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(14)">
+                    <div>
+                        <span class="category-icon">🎙️</span>
+                        <h3>Voice Modulation (STT &amp; STV)</h3>
+                        <p>Voice changers, noise cancellation, and audio enhancement tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(15)">
+                    <div>
+                        <span class="category-icon">🧊</span>
+                        <h3>3D Modeling &amp; Animation</h3>
+                        <p>AI 3D generators, model creators, and animation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(16)">
+                    <div>
+                        <span class="category-icon">🖼️</span>
+                        <h3>Graphic Design &amp; Presentation</h3>
+                        <p>AI design platforms, presentation makers, and visual content creators</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(17)">
+                    <div>
+                        <span class="category-icon">🤝</span>
+                        <h3>Meeting Assistants</h3>
+                        <p>AI meeting transcription, note-taking, and conversation intelligence tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(18)">
+                    <div>
+                        <span class="category-icon">📅</span>
+                        <h3>Calendar &amp; Scheduling</h3>
+                        <p>AI calendar optimization, smart scheduling, and time management tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(19)">
+                    <div>
+                        <span class="category-icon">🧠</span>
+                        <h3>Personal Knowledge Management</h3>
+                        <p>AI note-taking, knowledge graphs, and personal organization tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(20)">
+                    <div>
+                        <span class="category-icon">📧</span>
+                        <h3>Email Management</h3>
+                        <p>AI email clients, smart filtering, and email automation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(21)">
+                    <div>
+                        <span class="category-icon">⚙️</span>
+                        <h3>Workflow Automation</h3>
+                        <p>AI workflow builders, app connectors, and process automation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(22)">
+                    <div>
+                        <span class="category-icon">📄</span>
+                        <h3>Document Analysis</h3>
+                        <p>AI PDF analysis, document Q&amp;A, and intelligent document processing tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(23)">
+                    <div>
+                        <span class="category-icon">📊</span>
+                        <h3>Data Visualization &amp; Analytics</h3>
+                        <p>AI BI platforms, data visualization, and analytics tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(24)">
+                    <div>
+                        <span class="category-icon">💻</span>
+                        <h3>AI Coding Assistants</h3>
+                        <p>AI code completion, pair programming, and developer productivity tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(25)">
+                    <div>
+                        <span class="category-icon">🏗️</span>
+                        <h3>No-Code/Low-Code App Builders</h3>
+                        <p>AI-powered app builders, visual development, and no-code platforms</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(26)">
+                    <div>
+                        <span class="category-icon">🤖</span>
+                        <h3>Autonomous Agents</h3>
+                        <p>AI agents, autonomous task executors, and multi-agent frameworks</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(27)">
+                    <div>
+                        <span class="category-icon">🧪</span>
+                        <h3>Software Testing &amp; QA</h3>
+                        <p>AI test automation, visual testing, and quality assurance tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(28)">
+                    <div>
+                        <span class="category-icon">💬</span>
+                        <h3>Customer Service Chatbots</h3>
+                        <p>AI customer support, conversational AI, and chatbot builders</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(29)">
+                    <div>
+                        <span class="category-icon">💼</span>
+                        <h3>Sales &amp; Lead Generation</h3>
+                        <p>AI sales tools, lead gen platforms, and revenue intelligence solutions</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(30)">
+                    <div>
+                        <span class="category-icon">👥</span>
+                        <h3>HR &amp; Candidate Screening</h3>
+                        <p>AI recruiting, talent intelligence, and HR automation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(31)">
+                    <div>
+                        <span class="category-icon">🔒</span>
+                        <h3>Cybersecurity &amp; Threat Detection</h3>
+                        <p>AI security platforms, threat detection, and endpoint protection tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(32)">
+                    <div>
+                        <span class="category-icon">⚖️</span>
+                        <h3>Legal Tech &amp; Contract Analysis</h3>
+                        <p>AI legal research, contract analysis, and legal automation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(33)">
+                    <div>
+                        <span class="category-icon">🏥</span>
+                        <h3>Healthcare &amp; Diagnostics</h3>
+                        <p>AI medical imaging, diagnostics, and healthcare automation tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(34)">
+                    <div>
+                        <span class="category-icon">📚</span>
+                        <h3>Education &amp; Tutoring</h3>
+                        <p>AI tutors, learning platforms, and educational assistance tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(35)">
+                    <div>
+                        <span class="category-icon">💰</span>
+                        <h3>Finance &amp; Credit Scoring</h3>
+                        <p>AI financial analytics, credit scoring, and trading tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(36)">
+                    <div>
+                        <span class="category-icon">✈️</span>
+                        <h3>Travel &amp; Itinerary Planning</h3>
+                        <p>AI travel planners, itinerary builders, and trip optimization tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(37)">
+                    <div>
+                        <span class="category-icon">🏠</span>
+                        <h3>Real Estate &amp; Architecture</h3>
+                        <p>AI property valuation, 3D scanning, and architectural design tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(38)">
+                    <div>
+                        <span class="category-icon">📦</span>
+                        <h3>Logistics &amp; Supply Chain</h3>
+                        <p>AI supply chain optimization, route planning, and delivery management tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(39)">
+                    <div>
+                        <span class="category-icon">👗</span>
+                        <h3>Fashion &amp; Apparel</h3>
+                        <p>AI fashion design, trend forecasting, and visual commerce tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            
+                <div class="category-card" onclick="openModal(40)">
+                    <div>
+                        <span class="category-icon">🎮</span>
+                        <h3>Gaming &amp; NPCs</h3>
+                        <p>AI game characters, NPCs, voice actors, and game development tools</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 20 Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <div class="modal-overlay" id="tools-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Category Name</h2>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="tools-grid" id="tools-grid"></div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-logo">MY-AI-TOOLS</div>
+        <p>Your gateway to 800+ AI tools across 40 categories. Updated for 2026.</p>
+        <div class="footer-links">
+            <a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#about">About</a>
+            <a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#benefits">Benefits</a>
+            <a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#top-picks">Top Picks</a>
+            <a href="blob:https://www.kimi.com/72cf0e38-7593-4b17-a79c-560a2c3b874f#categories">Categories</a>
+        </div>
+        <div class="footer-bottom">© 2026 MY-AI-TOOLS. All rights reserved. Built with ❤️ for the AI community.</div>
+    </footer>
+
+    <script>
+        // ===== NEURAL NETWORK BACKGROUND =====
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, nodes = [], mouse = { x: 0, y: 0 };
+
+        function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+
+        class Node {
+            constructor() {
+                this.x = Math.random() * width; this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5; this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#00f0ff' : '#7000ff';
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+                const dx = mouse.x - this.x, dy = mouse.y - this.y, dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 150) { this.x -= dx * 0.01; this.y -= dy * 0.01; }
+            }
+            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2); ctx.fillStyle = this.color; ctx.fill(); }
+        }
+
+        function initNodes() {
+            nodes = [];
+            const count = Math.min(100, Math.floor((width * height) / 15000));
+            for (let i = 0; i < count; i++) nodes.push(new Node());
+        }
+
+        function drawConnections() {
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 150) {
+                        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist/150)})`; ctx.lineWidth = 0.5; ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            const gradient = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width);
+            gradient.addColorStop(0, 'rgba(0, 240, 255, 0.02)'); gradient.addColorStop(1, 'rgba(5, 5, 16, 0)');
+            ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
+            nodes.forEach(node => { node.update(); node.draw(); });
+            drawConnections(); requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { resize(); initNodes(); });
+        window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        resize(); initNodes(); animate();
+
+        // ===== NAVBAR SCROLL =====
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ===== SCROLL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== DATA =====
+        const categories = [
+            { id: 1, name: "General AI Chatbots", icon: "💬", desc: "Versatile AI assistants for conversation, research, coding, and brainstorming", count: 20, tools: [
+                { name: "ChatGPT", url: "https://chat.openai.com", desc: "Versatile assistant for brainstorming, research, coding" },
+                { name: "Claude", url: "https://claude.ai", desc: "Best for AI-driven editing and long-form content" },
+                { name: "Gemini", url: "https://gemini.google.com", desc: "Multimodal reasoning and web search" },
+                { name: "Perplexity AI", url: "https://perplexity.ai", desc: "AI search engine with cited answers" },
+                { name: "Microsoft Copilot", url: "https://copilot.microsoft.com", desc: "Integrated across Microsoft 365" },
+                { name: "HuggingChat", url: "https://huggingface.co/chat", desc: "Open-source alternative" },
+                { name: "Pi", url: "https://pi.ai", desc: "Conversational personal assistant" },
+                { name: "You.com", url: "https://you.com", desc: "AI search with chat" },
+                { name: "Poe", url: "https://poe.com", desc: "Multi-model chat aggregator" },
+                { name: "Character.AI", url: "https://character.ai", desc: "Roleplay and creative conversations" },
+                { name: "Kimi Chat", url: "https://kimi.moonshot.cn", desc: "Long-context document analysis" },
+                { name: "Grok", url: "https://x.ai", desc: "Real-time X/Twitter data access" },
+                { name: "Mistral Le Chat", url: "https://chat.mistral.ai", desc: "European open-weight model chat" },
+                { name: "Cohere Coral", url: "https://cohere.com", desc: "Enterprise-focused chat" },
+                { name: "Jasper Chat", url: "https://jasper.ai", desc: "Marketing-focused conversations" },
+                { name: "Copy.ai Chat", url: "https://copy.ai", desc: "Copywriting assistant" },
+                { name: "Writesonic Chatsonic", url: "https://writesonic.com", desc: "Conversational AI writer" },
+                { name: "Rytr", url: "https://rytr.me", desc: "Budget-friendly AI chat" },
+                { name: "Sider AI", url: "https://sider.ai", desc: "Browser-integrated AI chat" },
+                { name: "Monica AI", url: "https://monica.im", desc: "Browser extension AI assistant" }
+            ]},
+            { id: 2, name: "Copywriting & Marketing", icon: "✍️", desc: "AI-powered copywriting, ad creation, and marketing automation tools", count: 20, tools: [
+                { name: "Jasper AI", url: "https://jasper.ai", desc: "Best for brand voice and multi-format marketing copy" },
+                { name: "Copy.ai", url: "https://copy.ai", desc: "Workflow-first automated sequences" },
+                { name: "Anyword", url: "https://anyword.com", desc: "Performance prediction engine for ads" },
+                { name: "Writesonic", url: "https://writesonic.com", desc: "Multi-format marketing at low price point" },
+                { name: "Rytr", url: "https://rytr.me", desc: "Affordable copywriting ($9-29/mo)" },
+                { name: "Blaze AI", url: "https://blaze.ai", desc: "Automation across blogs, social, email" },
+                { name: "Marketing Mary", url: "https://marketingmary.com", desc: "Full blog pipeline automation" },
+                { name: "Enji", url: "https://enji.co", desc: "Brand-aligned content creation" },
+                { name: "Wordtune", url: "https://wordtune.com", desc: "Rewriting and tone adjustment" },
+                { name: "Hypotenuse AI", url: "https://hypotenuse.ai", desc: "E-commerce and product copy" },
+                { name: "Copysmith", url: "https://copysmith.ai", desc: "Enterprise-scale copy generation" },
+                { name: "AdCreative.ai", url: "https://adcreative.ai", desc: "Ad creative and copy combined" },
+                { name: "Persado", url: "https://persado.com", desc: "AI-optimized marketing language" },
+                { name: "Phrasee", url: "https://phrasee.co", desc: "Email subject line optimization" },
+                { name: "Regie.ai", url: "https://regie.ai", desc: "Sales outreach copy" },
+                { name: "Lavender", url: "https://lavender.ai", desc: "Email coaching and optimization" },
+                { name: "Outwrite", url: "https://outwrite.com", desc: "AI writing assistant for marketers" },
+                { name: "TextCortex", url: "https://textcortex.com", desc: "Personalized AI copy" },
+                { name: "Simplified AI", url: "https://simplified.com", desc: "All-in-one marketing suite" },
+                { name: "Ocoya", url: "https://ocoya.com", desc: "Social media copy and scheduling" }
+            ]},
+            { id: 3, name: "SEO & Content Optimization", icon: "🔍", desc: "AI tools for search engine optimization, content grading, and keyword research", count: 20, tools: [
+                { name: "Surfer SEO", url: "https://surferseo.com", desc: "Content optimization with SERP analysis" },
+                { name: "Ahrefs AI", url: "https://ahrefs.com", desc: "SEO-rich content generation" },
+                { name: "Clearscope", url: "https://clearscope.io", desc: "Content grading and keyword optimization" },
+                { name: "MarketMuse", url: "https://marketmuse.com", desc: "Content research and planning" },
+                { name: "Frase", url: "https://frase.io", desc: "AI-powered content briefs" },
+                { name: "Semrush Writing Assistant", url: "https://semrush.com", desc: "Real-time SEO suggestions" },
+                { name: "Yoast SEO Premium", url: "https://yoast.com", desc: "WordPress optimization" },
+                { name: "RankMath", url: "https://rankmath.com", desc: "AI SEO plugin for WordPress" },
+                { name: "GrowthBar", url: "https://growthbarseo.com", desc: "SEO and content research" },
+                { name: "Outranking", url: "https://outranking.io", desc: "AI SEO content workflow" },
+                { name: "Scalenut", url: "https://scalenut.com", desc: "Cruise mode for full articles" },
+                { name: "NeuronWriter", url: "https://neuronwriter.com", desc: "NLP-based content optimization" },
+                { name: "WriterZen", url: "https://writerzen.net", desc: "Keyword research and clustering" },
+                { name: "Topic", url: "https://topic.com", desc: "Content brief automation" },
+                { name: "Dashword", url: "https://dashword.com", desc: "Content monitoring and optimization" },
+                { name: "SEO.ai", url: "https://seo.ai", desc: "Danish AI SEO platform" },
+                { name: "INK Editor", url: "https://inkforall.com", desc: "SEO-optimized AI writing" },
+                { name: "CanIRank", url: "https://canirank.com", desc: "AI SEO recommendations" },
+                { name: "Serpstat", url: "https://serpstat.com", desc: "All-in-one SEO platform" },
+                { name: "BrightEdge", url: "https://brightedge.com", desc: "Enterprise SEO platform" }
+            ]},
+            { id: 4, name: "Grammar & Style Editing", icon: "📝", desc: "AI-powered grammar checking, style improvement, and proofreading tools", count: 20, tools: [
+                { name: "Grammarly", url: "https://grammarly.com", desc: "Comprehensive grammar and style checking" },
+                { name: "ProWritingAid", url: "https://prowritingaid.com", desc: "In-depth writing analysis" },
+                { name: "Hemingway Editor", url: "https://hemingwayapp.com", desc: "Readability improvement" },
+                { name: "LanguageTool", url: "https://languagetool.org", desc: "Open-source grammar checker" },
+                { name: "Ginger Software", url: "https://gingersoftware.com", desc: "Grammar and rephrasing" },
+                { name: "WhiteSmoke", url: "https://whitesmoke.com", desc: "Grammar and style suite" },
+                { name: "Slick Write", url: "https://slickwrite.com", desc: "Free grammar and style feedback" },
+                { name: "PaperRater", url: "https://paperrater.com", desc: "Academic writing checker" },
+                { name: "Scribens", url: "https://scribens.com", desc: "Advanced grammar correction" },
+                { name: "Reverso", url: "https://reverso.net", desc: "Contextual grammar and translation" },
+                { name: "QuillBot", url: "https://quillbot.com", desc: "Paraphrasing and grammar" },
+                { name: "Antidote", url: "https://antidote.info", desc: "French/English writing assistant" },
+                { name: "After the Deadline", url: "https://afterthedeadline.com", desc: "Open-source proofreader" },
+                { name: "Writefull", url: "https://writefull.com", desc: "Academic language feedback" },
+                { name: "Typely", url: "https://typely.com", desc: "Proofreading and style" },
+                { name: "Grammarly Business", url: "https://grammarly.com/business", desc: "Team style guides" },
+                { name: "Writer.com", url: "https://writer.com", desc: "Enterprise grammar and compliance" },
+                { name: "PerfectIt", url: "https://perfectit.com", desc: "Consistency checker for professionals" },
+                { name: "EditMinion", url: "https://editminion.com", desc: "Free editing assistant" },
+                { name: "AutoCrit", url: "https://autocrit.com", desc: "Fiction writing editor" }
+            ]},
+            { id: 5, name: "Transcription & Captioning", icon: "🎤", desc: "AI transcription, meeting notes, and video captioning solutions", count: 20, tools: [
+                { name: "Otter.ai", url: "https://otter.ai", desc: "Best for real-time transcription" },
+                { name: "Fireflies.ai", url: "https://fireflies.ai", desc: "Meeting transcription with automation" },
+                { name: "Rev AI", url: "https://rev.ai", desc: "Human-level accuracy transcription" },
+                { name: "Descript", url: "https://descript.com", desc: "Audio/video editing with transcription" },
+                { name: "Trint", url: "https://trint.com", desc: "Automated transcription platform" },
+                { name: "Sonix", url: "https://sonix.ai", desc: "Multi-language transcription" },
+                { name: "Happy Scribe", url: "https://happyscribe.com", desc: "Transcription and subtitles" },
+                { name: "Temi", url: "https://temi.com", desc: "Fast, affordable transcription" },
+                { name: "Speechnotes", url: "https://speechnotes.co", desc: "Real-time speech to text" },
+                { name: "Verbit", url: "https://verbit.ai", desc: "Enterprise transcription solution" },
+                { name: "3Play Media", url: "https://3playmedia.com", desc: "Accessibility-focused captioning" },
+                { name: "CaptionHub", url: "https://captionhub.com", desc: "Professional captioning workflow" },
+                { name: "Amara", url: "https://amara.org", desc: "Crowdsourced subtitling" },
+                { name: "Subtitle Edit", url: "https://nikse.dk", desc: "Open-source subtitle editor" },
+                { name: "Aegisub", url: "https://aegisub.org", desc: "Advanced subtitle creation" },
+                { name: "Otter Meeting Assistant", url: "https://otter.ai", desc: "Live meeting notes" },
+                { name: "Grain", url: "https://grain.com", desc: "AI-powered meeting highlights" },
+                { name: "Fathom", url: "https://fathom.video", desc: "Free meeting transcription" },
+                { name: "Avoma", url: "https://avoma.com", desc: "Meeting insights and transcription" },
+                { name: "MeetGeek", url: "https://meetgeek.ai", desc: "Automated meeting notes" }
+            ]},
+            { id: 6, name: "Translation & Localization", icon: "🌐", desc: "AI translation, localization, and multilingual content tools", count: 20, tools: [
+                { name: "DeepL", url: "https://deepl.com", desc: "Best AI translation quality" },
+                { name: "Google Translate", url: "https://translate.google.com", desc: "Broad language coverage" },
+                { name: "Smartcat", url: "https://smartcat.com", desc: "AI translation with collaborative workspace" },
+                { name: "Phrase", url: "https://phrase.com", desc: "Software localization platform" },
+                { name: "Crowdin", url: "https://crowdin.com", desc: "Collaborative localization" },
+                { name: "Lokalise", url: "https://lokalise.com", desc: "App and web localization" },
+                { name: "Transifex", url: "https://transifex.com", desc: "Continuous localization" },
+                { name: "Memsource", url: "https://memsource.com", desc: "Enterprise translation management" },
+                { name: "MateCat", url: "https://matecat.com", desc: "Free computer-assisted translation" },
+                { name: "OmegaT", url: "https://omegat.org", desc: "Open-source translation memory" },
+                { name: "SDL Trados Studio", url: "https://trados.com", desc: "Professional translator suite" },
+                { name: "Wordfast", url: "https://wordfast.com", desc: "Translation memory tool" },
+                { name: "MemoQ", url: "https://memoq.com", desc: "Translator workbench" },
+                { name: "Systran", url: "https://systran.net", desc: "Enterprise neural translation" },
+                { name: "Amazon Translate", url: "https://aws.amazon.com/translate", desc: "Cloud translation API" },
+                { name: "Microsoft Translator", url: "https://translator.microsoft.com", desc: "Enterprise translation" },
+                { name: "Yandex Translate", url: "https://translate.yandex.com", desc: "Russian/Slavic language specialist" },
+                { name: "Papago", url: "https://papago.naver.com", desc: "Asian language specialist" },
+                { name: "Reverso Context", url: "https://context.reverso.net", desc: "Contextual translation" },
+                { name: "Flitto", url: "https://flitto.com", desc: "Crowdsourced translation platform" }
+            ]},
+            { id: 7, name: "Image Generation", icon: "🎨", desc: "AI art generators, image creators, and visual design tools", count: 20, tools: [
+                { name: "Midjourney V7", url: "https://midjourney.com", desc: "Best artistic quality and aesthetics" },
+                { name: "GPT Image 1.5", url: "https://openai.com", desc: "Best photorealism and ease of use" },
+                { name: "Ideogram V3", url: "https://ideogram.ai", desc: "Best text-in-image rendering" },
+                { name: "Stable Diffusion 3.5", url: "https://stability.ai", desc: "Best free, open-source option" },
+                { name: "Adobe Firefly 3", url: "https://firefly.adobe.com", desc: "Best commercial safety and brand use" },
+                { name: "Google Imagen 4", url: "https://deepmind.google", desc: "Strong photorealistic output" },
+                { name: "Leonardo.Ai", url: "https://leonardo.ai", desc: "150 free daily generations" },
+                { name: "DALL-E 3", url: "https://openai.com/dall-e-3", desc: "Now sunset, replaced by GPT Image" },
+                { name: "FLUX 2", url: "https://blackforestlabs.ai", desc: "High-quality open model" },
+                { name: "Recraft", url: "https://recraft.ai", desc: "Vector and brand design specialist" },
+                { name: "Bing Image Creator", url: "https://bing.com/create", desc: "Free GPT Image access" },
+                { name: "Playground AI", url: "https://playgroundai.com", desc: "Free tier image generation" },
+                { name: "NightCafe", url: "https://nightcafe.studio", desc: "Artistic style variety" },
+                { name: "Artbreeder", url: "https://artbreeder.com", desc: "Collaborative image breeding" },
+                { name: "Runway Image", url: "https://runwayml.com", desc: "Part of creative suite" },
+                { name: "Krea AI", url: "https://krea.ai", desc: "Real-time image generation" },
+                { name: "OpenArt", url: "https://openart.ai", desc: "Multi-model image aggregator" },
+                { name: "Dreamina", url: "https://dreamina.capcut.com", desc: "ByteDance creative suite" },
+                { name: "Canva AI", url: "https://canva.com", desc: "Integrated design generation" },
+                { name: "StarryAI", url: "https://starryai.com", desc: "Mobile-first AI art" }
+            ]},
+            { id: 8, name: "Image Editing & Manipulation", icon: "✂️", desc: "AI photo editors, background removers, and image enhancement tools", count: 20, tools: [
+                { name: "Adobe Photoshop", url: "https://adobe.com/photoshop", desc: "Professional AI editing with Generative Fill" },
+                { name: "Canva Magic Edit", url: "https://canva.com", desc: "Easy AI-powered editing" },
+                { name: "Remove.bg", url: "https://remove.bg", desc: "Automatic background removal" },
+                { name: "Luminar Neo", url: "https://skylum.com/luminar", desc: "AI photo enhancement" },
+                { name: "Topaz Photo AI", url: "https://topazlabs.com", desc: "Image upscaling and enhancement" },
+                { name: "Pixlr AI", url: "https://pixlr.com", desc: "Browser-based AI editing" },
+                { name: "Fotor AI", url: "https://fotor.com", desc: "Online photo editor" },
+                { name: "PhotoRoom", url: "https://photoroom.com", desc: "Product photo editing" },
+                { name: "Cleanup.pictures", url: "https://cleanup.pictures", desc: "Object removal" },
+                { name: "Clipdrop", url: "https://clipdrop.co", desc: "Suite of AI editing tools" },
+                { name: "Let's Enhance", url: "https://letsenhance.io", desc: "AI image upscaler" },
+                { name: "VanceAI", url: "https://vanceai.com", desc: "Photo enhancement suite" },
+                { name: "ImgUpscaler", url: "https://imgupscaler.com", desc: "Free image upscaling" },
+                { name: "FaceSwap", url: "https://faceswap.ai", desc: "AI face swapping" },
+                { name: "Reface", url: "https://reface.ai", desc: "Face swap app" },
+                { name: "Picsart AI", url: "https://picsart.com", desc: "Mobile AI editing" },
+                { name: "Snapseed", url: "https://snapseed.online", desc: "Google's AI photo editor" },
+                { name: "Skylum AI", url: "https://skylum.com", desc: "Automated photo editing" },
+                { name: "BeFunky", url: "https://befunky.com", desc: "Creative photo editing" },
+                { name: "Photopea AI", url: "https://photopea.com", desc: "Free Photoshop alternative" }
+            ]},
+            { id: 9, name: "Video Generation", icon: "🎬", desc: "AI text-to-video, animation, and creative video production tools", count: 20, tools: [
+                { name: "Hedra", url: "https://hedra.com", desc: "Best overall visual AI workspace" },
+                { name: "Dreamina", url: "https://dreamina.capcut.com", desc: "Seedance 2.0 video, CapCut ecosystem" },
+                { name: "FLORA", url: "https://flora.ai", desc: "Generative canvas with 50+ models" },
+                { name: "Krea", url: "https://krea.ai", desc: "Real-time creative suite" },
+                { name: "ComfyUI Cloud", url: "https://comfyui.com", desc: "Maximum node-level control" },
+                { name: "Runway", url: "https://runwayml.com", desc: "Professional creative control" },
+                { name: "OpenArt", url: "https://openart.ai", desc: "Multi-model video aggregator" },
+                { name: "Kling AI", url: "https://klingai.com", desc: "First-party Kling models" },
+                { name: "Luma Dream Machine", url: "https://lumalabs.ai", desc: "Fast visual concepting" },
+                { name: "Sora", url: "https://openai.com/sora", desc: "Text-to-video model" },
+                { name: "Veo", url: "https://deepmind.google", desc: "High-quality video generation" },
+                { name: "Pika Labs", url: "https://pika.art", desc: "Creative video generation" },
+                { name: "Hailuo AI", url: "https://hailuoai.video", desc: "MiniMax video model" },
+                { name: "InVideo AI", url: "https://invideo.io", desc: "Template-based video creation" },
+                { name: "Synthesia", url: "https://synthesia.io", desc: "AI avatar video generation" },
+                { name: "HeyGen", url: "https://heygen.com", desc: "AI avatar and translation videos" },
+                { name: "Colossyan", url: "https://colossyan.com", desc: "AI video presentations" },
+                { name: "Elai.io", url: "https://elai.io", desc: "Text-to-video with avatars" },
+                { name: "D-ID", url: "https://d-id.com", desc: "Talking head videos" },
+                { name: "Pictory", url: "https://pictory.ai", desc: "Text-to-video for marketers" }
+            ]},
+            { id: 10, name: "Video Editing & Production", icon: "🎞️", desc: "AI-powered video editing, color grading, and production software", count: 20, tools: [
+                { name: "Adobe Premiere Pro", url: "https://adobe.com/premiere", desc: "Professional AI editing" },
+                { name: "DaVinci Resolve", url: "https://blackmagicdesign.com", desc: "Color grading and editing" },
+                { name: "CapCut", url: "https://capcut.com", desc: "AI-powered mobile editing" },
+                { name: "Descript", url: "https://descript.com", desc: "Text-based video editing" },
+                { name: "Wondershare Filmora AI", url: "https://filmora.wondershare.com", desc: "Easy AI editing" },
+                { name: "Invideo AI", url: "https://invideo.io", desc: "Automated video creation" },
+                { name: "OpusClip", url: "https://opus.pro", desc: "Long-to-short video repurposing" },
+                { name: "Veed.io", url: "https://veed.io", desc: "Browser-based AI editing" },
+                { name: "Clipchamp", url: "https://clipchamp.com", desc: "Simple AI video editor" },
+                { name: "Kdenlive", url: "https://kdenlive.org", desc: "Open-source video editor" },
+                { name: "Final Cut Pro", url: "https://apple.com/final-cut-pro", desc: "Mac professional editing" },
+                { name: "Magisto", url: "https://magisto.com", desc: "AI-powered video storytelling" },
+                { name: "Animoto", url: "https://animoto.com", desc: "Drag-and-drop video maker" },
+                { name: "Biteable", url: "https://biteable.com", desc: "Animated video creation" },
+                { name: "Moovly", url: "https://moovly.com", desc: "Video creation platform" },
+                { name: "Powtoon", url: "https://powtoon.com", desc: "Animated presentations" },
+                { name: "Renderforest", url: "https://renderforest.com", desc: "Video and animation maker" },
+                { name: "Wave.video", url: "https://wave.video", desc: "Multi-purpose video platform" },
+                { name: "FlexClip", url: "https://flexclip.com", desc: "Online video editor" },
+                { name: "WeVideo", url: "https://wevideo.com", desc: "Cloud-based video editing" }
+            ]},
+            { id: 11, name: "Virtual Avatars & Actors", icon: "👤", desc: "AI avatar creators, digital humans, and virtual presenter tools", count: 20, tools: [
+                { name: "Synthesia", url: "https://synthesia.io", desc: "Enterprise avatar training videos" },
+                { name: "HeyGen", url: "https://heygen.com", desc: "AI avatars with translation" },
+                { name: "D-ID", url: "https://d-id.com", desc: "Photo-to-talking head" },
+                { name: "Colossyan", url: "https://colossyan.com", desc: "AI video presenters" },
+                { name: "Elai.io", url: "https://elai.io", desc: "Custom avatar creation" },
+                { name: "Hour One", url: "https://hourone.ai", desc: "AI presenters for business" },
+                { name: "DeepBrain AI", url: "https://deepbrain.io", desc: "AI human avatars" },
+                { name: "Rephrase.ai", url: "https://rephrase.ai", desc: "Personalized video avatars" },
+                { name: "Yepic AI", url: "https://yepic.ai", desc: "Real-time avatar generation" },
+                { name: "Neuroflash", url: "https://neuroflash.com", desc: "AI avatar and content" },
+                { name: "Avaturn", url: "https://avaturn.me", desc: "3D avatar from photo" },
+                { name: "Inworld AI", url: "https://inworld.ai", desc: "Game NPC avatars" },
+                { name: "Soul Machines", url: "https://soulmachines.com", desc: "Digital people platform" },
+                { name: "UneeQ", url: "https://uneeq.com", desc: "Digital human platform" },
+                { name: "Synthesys", url: "https://synthesys.io", desc: "AI voice and video avatars" },
+                { name: "Veed AI Avatars", url: "https://veed.io", desc: "Video avatar creator" },
+                { name: "Akool", url: "https://akool.com", desc: "AI avatar and face swap" },
+                { name: "Krikey AI", url: "https://krikey.ai", desc: "3D avatar animations" },
+                { name: "Ready Player Me", url: "https://readyplayer.me", desc: "Cross-platform avatars" },
+                { name: "Avataar.ai", url: "https://avataar.ai", desc: "AI avatar for customer service" }
+            ]},
+            { id: 12, name: "Music & Audio Generation", icon: "🎵", desc: "AI music composers, sound effect generators, and audio creation tools", count: 20, tools: [
+                { name: "Suno", url: "https://suno.ai", desc: "Full songs with vocals and studio tools" },
+                { name: "Udio", url: "https://udio.com", desc: "Iterative music creation" },
+                { name: "Tad AI", url: "https://tad.ai", desc: "Best overall music generator" },
+                { name: "MusicGPT", url: "https://musicgpt.app", desc: "Versatile music creation app" },
+                { name: "Mureka", url: "https://mureka.ai", desc: "Quick creative experiments" },
+                { name: "Soundverse AI", url: "https://soundverse.ai", desc: "Advanced music features" },
+                { name: "Beatoven", url: "https://beatoven.ai", desc: "Background music and SFX" },
+                { name: "Mubert", url: "https://mubert.com", desc: "Royalty-free music for content" },
+                { name: "Soundful", url: "https://soundful.com", desc: "Seamless music production" },
+                { name: "BandLab", url: "https://bandlab.com", desc: "Collaborative music projects" },
+                { name: "AIVA", url: "https://aiva.ai", desc: "AI composer for media" },
+                { name: "Boomy", url: "https://boomy.com", desc: "Create and release music" },
+                { name: "Amper Music", url: "https://ampermusic.com", desc: "Custom music" },
+                { name: "Jukebox", url: "https://openai.com/research/jukebox", desc: "Neural music generation" },
+                { name: "Magenta", url: "https://magenta.tensorflow.org", desc: "Music and art ML" },
+                { name: "OpenMusic AI", url: "https://openmusic.ai", desc: "All-in-one music toolkit" },
+                { name: "Meloflow", url: "https://meloflow.com", desc: "Music workflow suite" },
+                { name: "Musicful", url: "https://musicful.app", desc: "Consumer song app" },
+                { name: "Treblo", url: "https://treblo.com", desc: "Free-first song generation" },
+                { name: "Soundraw", url: "https://soundraw.io", desc: "Licensed background music" }
+            ]},
+            { id: 13, name: "Voice Synthesis (TTS)", icon: "🔊", desc: "Text-to-speech, voice cloning, and AI narration tools", count: 20, tools: [
+                { name: "ElevenLabs", url: "https://elevenlabs.io", desc: "Best voice quality and cloning" },
+                { name: "PlayHT", url: "https://play.ht", desc: "Enterprise voice infrastructure" },
+                { name: "Murf AI", url: "https://murf.ai", desc: "Professional narration" },
+                { name: "OpenAI TTS", url: "https://openai.com", desc: "Cost-effective scale" },
+                { name: "Hume AI", url: "https://hume.ai", desc: "Emotion-sensitive speech" },
+                { name: "Microsoft Azure TTS", url: "https://azure.microsoft.com", desc: "Enterprise cloud voices" },
+                { name: "Google Cloud TTS", url: "https://cloud.google.com/text-to-speech", desc: "Neural voices" },
+                { name: "Amazon Polly", url: "https://aws.amazon.com/polly", desc: "AWS TTS service" },
+                { name: "Resemble AI", url: "https://resemble.ai", desc: "Voice cloning specialist" },
+                { name: "WellSaid Labs", url: "https://wellsaidlabs.com", desc: "Premium AI voices" },
+                { name: "Lovo AI", url: "https://lovo.ai", desc: "AI voiceovers" },
+                { name: "Speechify", url: "https://speechify.com", desc: "Text-to-speech reader" },
+                { name: "Natural Reader", url: "https://naturalreaders.com", desc: "Free TTS tool" },
+                { name: "Descript Overdub", url: "https://descript.com", desc: "Voice cloning for editing" },
+                { name: "Coqui TTS", url: "https://github.com/coqui-ai/TTS", desc: "Open-source voice synthesis" },
+                { name: "Piper", url: "https://github.com/rhasspy/piper", desc: "Fast, local neural TTS" },
+                { name: "Tortoise TTS", url: "https://github.com/neonbjb/tortoise-tts", desc: "Quality open-source TTS" },
+                { name: "Bark", url: "https://github.com/suno-ai/bark", desc: "Generative audio model" },
+                { name: "Fish Speech", url: "https://fish.audio", desc: "Open-source voice cloning" },
+                { name: "XTTS", url: "https://github.com/coqui-ai/TTS", desc: "Cross-language voice cloning" }
+            ]},
+            { id: 14, name: "Voice Modulation (STT & STV)", icon: "🎙️", desc: "Voice changers, noise cancellation, and audio enhancement tools", count: 20, tools: [
+                { name: "Krisp", url: "https://krisp.ai", desc: "Noise cancellation and voice enhancement" },
+                { name: "NVIDIA RTX Voice", url: "https://nvidia.com", desc: "AI noise removal" },
+                { name: "Adobe Podcast Enhance", url: "https://podcast.adobe.com", desc: "Voice enhancement" },
+                { name: "Voicemod", url: "https://voicemod.net", desc: "Real-time voice changer" },
+                { name: "Clownfish Voice Changer", url: "https://clownfish-translator.com", desc: "Free voice modulation" },
+                { name: "MorphVOX", url: "https://screamingbee.com", desc: "Gaming voice changer" },
+                { name: "iMyFone MagicMic", url: "https://imyfone.com", desc: "Real-time voice effects" },
+                { name: "Voice.ai", url: "https://voice.ai", desc: "AI voice changing" },
+                { name: "Altered", url: "https://altered.ai", desc: "Professional voice changing" },
+                { name: "Respeecher", url: "https://respeecher.com", desc: "Voice replication for media" },
+                { name: "Descript Studio Sound", url: "https://descript.com", desc: "AI audio enhancement" },
+                { name: "Auphonic", url: "https://auphonic.com", desc: "Automatic audio post-production" },
+                { name: "Adobe Audition", url: "https://adobe.com/audition", desc: "Professional audio editing" },
+                { name: "iZotope RX", url: "https://izotope.com", desc: "Audio repair and enhancement" },
+                { name: "Spleeter", url: "https://github.com/deezer/spleeter", desc: "Source separation" },
+                { name: "Ultimate Vocal Remover", url: "https://github.com/Anjok07/ultimatevocalremovergui", desc: "Free vocal isolation" },
+                { name: "LALAL.AI", url: "https://lalal.ai", desc: "Stem separation" },
+                { name: "PhonicMind", url: "https://phonicmind.com", desc: "Vocal remover and isolator" },
+                { name: "Moises", url: "https://moises.ai", desc: "Music practice app with stems" },
+                { name: "Splitter.ai", url: "https://splitter.ai", desc: "AI audio splitting" }
+            ]},
+            { id: 15, name: "3D Modeling & Animation", icon: "🧊", desc: "AI 3D generators, model creators, and animation tools", count: 20, tools: [
+                { name: "Meshy", url: "https://meshy.ai", desc: "Blender-integrated 3D generation" },
+                { name: "Tripo AI", url: "https://tirp3d.ai", desc: "Hard-surface 3D models" },
+                { name: "Rodin Gen-1", url: "https://hyperhuman.deemos.com", desc: "High-quality 3D generation" },
+                { name: "CSM", url: "https://csm.ai", desc: "Image-to-3D" },
+                { name: "Luma AI", url: "https://lumalabs.ai", desc: "Neural 3D capture" },
+                { name: "Spline AI", url: "https://spline.design", desc: "3D design tool" },
+                { name: "Kaedim", url: "https://kaedim3d.com", desc: "2D-to-3D conversion" },
+                { name: "Masterpiece Studio", url: "https://masterpiecestudio.com", desc: "VR 3D creation" },
+                { name: "Mirage", url: "https://mirageml.com", desc: "AI 3D scene generation" },
+                { name: "Point-E", url: "https://openai.com/research/point-e", desc: "Point cloud generation" },
+                { name: "Shap-E", url: "https://github.com/openai/shap-e", desc: "3D shape generation" },
+                { name: "DreamGaussian", url: "https://dreamgaussian.github.io", desc: "Fast 3D generation" },
+                { name: "Wonder3D", url: "https://github.com/xxlong0/Wonder3D", desc: "Single-image 3D reconstruction" },
+                { name: "One-2-3-45", url: "https://github.com/One-2-3-45", desc: "Multi-view 3D generation" },
+                { name: "InstantMesh", url: "https://github.com/TencentARC/InstantMesh", desc: "Sparse-view reconstruction" },
+                { name: "Unique3D", url: "https://github.com/AiuniAI/Unique3D", desc: "High-fidelity 3D from image" },
+                { name: "Trellis", url: "https://github.com/microsoft/TRELLIS", desc: "Structured 3D generation" },
+                { name: "Hunyuan3D", url: "https://github.com/tencent/Hunyuan3D-1", desc: "3D shape generation" },
+                { name: "Stable Fast 3D", url: "https://stability.ai", desc: "Fast 3D asset creation" },
+                { name: "VAST AI Tripo", url: "https://vast.ai", desc: "Advanced 3D generation" }
+            ]},
+            { id: 16, name: "Graphic Design & Presentation", icon: "🖼️", desc: "AI design platforms, presentation makers, and visual content creators", count: 20, tools: [
+                { name: "Canva", url: "https://canva.com", desc: "AI-powered design platform" },
+                { name: "Adobe Express", url: "https://adobe.com/express", desc: "Quick AI design creation" },
+                { name: "Microsoft Designer", url: "https://designer.microsoft.com", desc: "AI graphic design" },
+                { name: "Gamma", url: "https://gamma.app", desc: "AI presentation maker" },
+                { name: "Beautiful.ai", url: "https://beautiful.ai", desc: "Smart presentation design" },
+                { name: "Tome", url: "https://tome.app", desc: "AI storytelling and presentations" },
+                { name: "Pitch", url: "https://pitch.com", desc: "Collaborative presentations" },
+                { name: "Slidebean", url: "https://slidebean.com", desc: "AI pitch deck creator" },
+                { name: "Presentations.ai", url: "https://presentations.ai", desc: "Automated presentations" },
+                { name: "Decktopus", url: "https://decktopus.com", desc: "AI presentation builder" },
+                { name: "SlidesAI", url: "https://slidesai.io", desc: "AI slide generation" },
+                { name: "Plus AI", url: "https://plusdocs.com", desc: "AI for Google Slides" },
+                { name: "Sendsteps", url: "https://sendsteps.com", desc: "Interactive AI presentations" },
+                { name: "Simplified AI", url: "https://simplified.com", desc: "Design and presentation suite" },
+                { name: "Designs.ai", url: "https://designs.ai", desc: "AI design tools" },
+                { name: "Looka", url: "https://looka.com", desc: "AI logo maker" },
+                { name: "Brandmark", url: "https://brandmark.io", desc: "AI logo design" },
+                { name: "Tailor Brands", url: "https://tailorbrands.com", desc: "Brand identity suite" },
+                { name: "LogoAI", url: "https://logoai.com", desc: "Automated logo creation" },
+                { name: "Fotor Design", url: "https://fotor.com", desc: "Online graphic design" }
+            ]},
+            { id: 17, name: "Meeting Assistants", icon: "🤝", desc: "AI meeting transcription, note-taking, and conversation intelligence tools", count: 20, tools: [
+                { name: "Otter.ai", url: "https://otter.ai", desc: "Best real-time transcription" },
+                { name: "Fireflies.ai", url: "https://fireflies.ai", desc: "Task automation from meetings" },
+                { name: "Fathom", url: "https://fathom.video", desc: "Best free tier" },
+                { name: "Granola", url: "https://granola.ai", desc: "Human + AI notes hybrid" },
+                { name: "Krisp", url: "https://krisp.ai", desc: "Noise cancellation + transcription" },
+                { name: "Avoma", url: "https://avoma.com", desc: "Meeting insights and intelligence" },
+                { name: "Read AI", url: "https://read.ai", desc: "Meeting analytics" },
+                { name: "MeetGeek", url: "https://meetgeek.ai", desc: "Automated note-taking" },
+                { name: "Sembly", url: "https://sembly.ai", desc: "Meeting summaries" },
+                { name: "Fellow", url: "https://fellow.app", desc: "Team feedback and meetings" },
+                { name: "Microsoft Copilot for Teams", url: "https://microsoft.com", desc: "Teams integration" },
+                { name: "Google Meet AI", url: "https://meet.google.com", desc: "Native meeting summaries" },
+                { name: "Zoom AI Companion", url: "https://zoom.us", desc: "Zoom-integrated assistant" },
+                { name: "Chorus", url: "https://chorus.ai", desc: "Conversation intelligence" },
+                { name: "Gong", url: "https://gong.io", desc: "Revenue intelligence platform" },
+                { name: "ExecVision", url: "https://execvision.io", desc: "Conversation analytics" },
+                { name: "Jiminny", url: "https://jiminny.com", desc: "Sales conversation intelligence" },
+                { name: "Refract", url: "https://refract.ai", desc: "Coaching and analytics" },
+                { name: "Wingman", url: "https://wingman.com", desc: "Real-time sales assistant" },
+                { name: "Notta", url: "https://notta.ai", desc: "AI transcription and notes" }
+            ]},
+            { id: 18, name: "Calendar & Scheduling", icon: "📅", desc: "AI calendar optimization, smart scheduling, and time management tools", count: 20, tools: [
+                { name: "Motion", url: "https://usemotion.com", desc: "AI project scheduling" },
+                { name: "Reclaim.ai", url: "https://reclaim.ai", desc: "Smart calendar blocking" },
+                { name: "Clockwise", url: "https://getclockwise.com", desc: "AI calendar optimization" },
+                { name: "Calendly", url: "https://calendly.com", desc: "Automated scheduling" },
+                { name: "SavvyCal", url: "https://savvycal.com", desc: "Personalized scheduling links" },
+                { name: "ScheduleOnce", url: "https://oncehub.com", desc: "Enterprise scheduling" },
+                { name: "Doodle", url: "https://doodle.com", desc: "Group scheduling" },
+                { name: "When2meet", url: "https://when2meet.com", desc: "Simple group scheduling" },
+                { name: "Sidekick AI", url: "https://sidekickai.com", desc: "AI scheduling assistant" },
+                { name: "Kronologic", url: "https://kronologic.ai", desc: "AI meeting scheduling" },
+                { name: "Scheduler AI", url: "https://scheduler.ai", desc: "Natural language scheduling" },
+                { name: "X.ai", url: "https://x.ai", desc: "AI scheduling assistant" },
+                { name: "Trevor AI", url: "https://trevorai.com", desc: "Daily planning assistant" },
+                { name: "TimeHero", url: "https://timehero.com", desc: "AI task scheduling" },
+                { name: "SkedPal", url: "https://skedpal.com", desc: "Intelligent calendar management" },
+                { name: "Fantastical", url: "https://flexibits.com/fantastical", desc: "Smart calendar app" },
+                { name: "Notion Calendar", url: "https://notion.so", desc: "Integrated planning" },
+                { name: "Amie", url: "https://amie.so", desc: "Calendar and to-do combined" },
+                { name: "Rise Calendar", url: "https://rise.calendar", desc: "AI calendar for teams" },
+                { name: "Mayday", url: "https://mayday.com", desc: "AI-assisted calendar" }
+            ]},
+            { id: 19, name: "Personal Knowledge Management", icon: "🧠", desc: "AI note-taking, knowledge graphs, and personal organization tools", count: 20, tools: [
+                { name: "Notion AI", url: "https://notion.so", desc: "Best for teams and documentation" },
+                { name: "Obsidian", url: "https://obsidian.md", desc: "Best for personal knowledge graph" },
+                { name: "Mem.ai", url: "https://mem.ai", desc: "AI-first text capture" },
+                { name: "Storyflow", url: "https://storyflow.app", desc: "Visual project-based PKM" },
+                { name: "Reflect", url: "https://reflect.app", desc: "AI-powered note-taking" },
+                { name: "NotebookLM", url: "https://notebooklm.google.com", desc: "AI research assistant" },
+                { name: "Roam Research", url: "https://roamresearch.com", desc: "Networked thought" },
+                { name: "Logseq", url: "https://logseq.com", desc: "Open-source PKM" },
+                { name: "Capacities", url: "https://capacities.io", desc: "Object-based note-taking" },
+                { name: "Anytype", url: "https://anytype.io", desc: "Local-first PKM" },
+                { name: "Craft", url: "https://craft.do", desc: "Beautiful document creation" },
+                { name: "Bear", url: "https://bear.app", desc: "Markdown notes with AI" },
+                { name: "UpNote", url: "https://getupnote.com", desc: "Cross-platform notes" },
+                { name: "Standard Notes", url: "https://standardnotes.com", desc: "Encrypted notes" },
+                { name: "Joplin", url: "https://joplinapp.org", desc: "Open-source note-taking" },
+                { name: "Simplenote", url: "https://simplenote.com", desc: "Minimalist note-taking" },
+                { name: "Tana", url: "https://tana.inc", desc: "Supertag-based notes" },
+                { name: "Heptabase", url: "https://heptabase.com", desc: "Visual knowledge management" },
+                { name: "Affine", url: "https://affine.pro", desc: "Local-first workspace" },
+                { name: "AppFlowy", url: "https://appflowy.io", desc: "Open-source Notion alternative" }
+            ]},
+            { id: 20, name: "Email Management", icon: "📧", desc: "AI email clients, smart filtering, and email automation tools", count: 20, tools: [
+                { name: "Superhuman", url: "https://superhuman.com", desc: "AI-powered email client" },
+                { name: "Spark", url: "https://sparkmailapp.com", desc: "Smart email prioritization" },
+                { name: "Mailbutler", url: "https://mailbutler.io", desc: "AI email assistant" },
+                { name: "Boomerang", url: "https://boomeranggmail.com", desc: "Email scheduling and AI" },
+                { name: "SaneBox", url: "https://sanebox.com", desc: "AI email filtering" },
+                { name: "Clean Email", url: "https://clean.email", desc: "Email organization" },
+                { name: "Shortwave", url: "https://shortwave.com", desc: "AI email summaries" },
+                { name: "EmailTree", url: "https://emailtree.ai", desc: "AI email automation" },
+                { name: "Lavender", url: "https://lavender.ai", desc: "Email coaching for sales" },
+                { name: "Warmer.ai", url: "https://warmer.ai", desc: "Personalized email intros" },
+                { name: "Lyne.ai", url: "https://lyne.ai", desc: "AI email personalization" },
+                { name: "SmartWriter", url: "https://smartwriter.ai", desc: "AI cold email writer" },
+                { name: "Woodpecker", url: "https://woodpecker.co", desc: "Cold email automation" },
+                { name: "Reply.io", url: "https://reply.io", desc: "AI sales email sequences" },
+                { name: "Outreach", url: "https://outreach.io", desc: "Sales engagement platform" },
+                { name: "Salesloft", url: "https://salesloft.com", desc: "Sales email orchestration" },
+                { name: "Apollo.io", url: "https://apollo.io", desc: "Email sequences + CRM" },
+                { name: "Lemlist", url: "https://lemlist.com", desc: "Personalized email campaigns" },
+                { name: "Instantly", url: "https://instantly.ai", desc: "Cold email deliverability" },
+                { name: "GMass", url: "https://gmass.co", desc: "Gmail mail merge with AI" }
+            ]}
+        ];
+
+        const categories2 = [
+            { id: 21, name: "Workflow Automation", icon: "⚙️", desc: "AI workflow builders, app connectors, and process automation tools", count: 20, tools: [
+                { name: "Zapier", url: "https://zapier.com", desc: "Connect 7,000+ apps" },
+                { name: "Make", url: "https://make.com", desc: "Visual automation builder" },
+                { name: "n8n", url: "https://n8n.io", desc: "Open-source workflow automation" },
+                { name: "Microsoft Power Automate", url: "https://powerautomate.microsoft.com", desc: "Enterprise automation" },
+                { name: "Workato", url: "https://workato.com", desc: "Enterprise integration platform" },
+                { name: "Tray.ai", url: "https://tray.io", desc: "AI-powered automation" },
+                { name: "Bardeen", url: "https://bardeen.ai", desc: "Browser-based automation" },
+                { name: "Relay.app", url: "https://relay.app", desc: "Human-in-the-loop automation" },
+                { name: "Activepieces", url: "https://activepieces.com", desc: "Open-source Zapier alternative" },
+                { name: "Huginn", url: "https://github.com/huginn/huginn", desc: "Open-source automation" },
+                { name: "Automate.io", url: "https://automate.io", desc: "Simple automation" },
+                { name: "IFTTT", url: "https://ifttt.com", desc: "Consumer automation" },
+                { name: "Pipedream", url: "https://pipedream.com", desc: "Developer workflow platform" },
+                { name: "Albato", url: "https://albato.com", desc: "No-code automation" },
+                { name: "Integrately", url: "https://integrately.com", desc: "One-click automation" },
+                { name: "SyncSpider", url: "https://syncspider.com", desc: "E-commerce automation" },
+                { name: "Celigo", url: "https://celigo.com", desc: "iPaaS platform" },
+                { name: "Jitterbit", url: "https://jitterbit.com", desc: "API integration platform" },
+                { name: "Boomi", url: "https://boomi.com", desc: "Cloud integration platform" },
+                { name: "MuleSoft", url: "https://mulesoft.com", desc: "Enterprise API integration" }
+            ]},
+            { id: 22, name: "Document Analysis", icon: "📄", desc: "AI PDF analysis, document Q&A, and intelligent document processing tools", count: 20, tools: [
+                { name: "Adobe Acrobat AI", url: "https://acrobat.adobe.com", desc: "PDF analysis and editing" },
+                { name: "ChatPDF", url: "https://chatpdf.com", desc: "Chat with PDF documents" },
+                { name: "PDF.ai", url: "https://pdf.ai", desc: "AI PDF assistant" },
+                { name: "Humata", url: "https://humata.ai", desc: "Document Q&A" },
+                { name: "DocuAsk", url: "https://docuask.com", desc: "Document analysis" },
+                { name: "LightPDF", url: "https://lightpdf.com", desc: "AI PDF tools" },
+                { name: "Smallpdf", url: "https://smallpdf.com", desc: "Online PDF suite" },
+                { name: "iLovePDF", url: "https://ilovepdf.com", desc: "PDF manipulation tools" },
+                { name: "PDFelement", url: "https://pdf.wondershare.com", desc: "AI-powered PDF editor" },
+                { name: "Foxit PDF Editor", url: "https://foxit.com", desc: "Professional PDF tool" },
+                { name: "Nitro PDF", url: "https://gonitro.com", desc: "Business PDF solution" },
+                { name: "ABBYY FineReader", url: "https://abbyy.com", desc: "OCR and document AI" },
+                { name: "Docparser", url: "https://docparser.com", desc: "Document data extraction" },
+                { name: "Parseur", url: "https://parseur.com", desc: "Email and document parsing" },
+                { name: "Docsumo", url: "https://docsumo.com", desc: "Intelligent document processing" },
+                { name: "Rossum", url: "https://rossum.ai", desc: "AI document processing" },
+                { name: "Hyperscience", url: "https://hyperscience.com", desc: "Enterprise document AI" },
+                { name: "Infrrd", url: "https://infrrd.ai", desc: "Intelligent document processing" },
+                { name: "Ephesoft", url: "https://ephesoft.com", desc: "Document capture and AI" },
+                { name: "Kofax", url: "https://kofax.com", desc: "Intelligent automation platform" }
+            ]},
+            { id: 23, name: "Data Visualization & Analytics", icon: "📊", desc: "AI BI platforms, data visualization, and analytics tools", count: 20, tools: [
+                { name: "Tableau", url: "https://tableau.com", desc: "Enterprise data visualization" },
+                { name: "Power BI", url: "https://powerbi.microsoft.com", desc: "Microsoft analytics" },
+                { name: "Looker", url: "https://looker.com", desc: "Modern BI platform" },
+                { name: "Metabase", url: "https://metabase.com", desc: "Open-source BI" },
+                { name: "Apache Superset", url: "https://superset.apache.org", desc: "Open-source visualization" },
+                { name: "Grafana", url: "https://grafana.com", desc: "Monitoring and analytics" },
+                { name: "Plotly Dash", url: "https://plotly.com/dash", desc: "Python analytics apps" },
+                { name: "Observable", url: "https://observablehq.com", desc: "Collaborative data notebooks" },
+                { name: "Hex", url: "https://hex.tech", desc: "Collaborative data workspace" },
+                { name: "Deepnote", url: "https://deepnote.com", desc: "Data science notebook" },
+                { name: "Count", url: "https://count.co", desc: "SQL visualization" },
+                { name: "Preset", url: "https://preset.io", desc: "Apache Superset cloud" },
+                { name: "Sigma Computing", url: "https://sigmacomputing.com", desc: "Cloud analytics" },
+                { name: "ThoughtSpot", url: "https://thoughtspot.com", desc: "AI-powered analytics" },
+                { name: "Sisense", url: "https://sisense.com", desc: "Embedded analytics" },
+                { name: "Qlik Sense", url: "https://qlik.com", desc: "Associative analytics" },
+                { name: "Domo", url: "https://domo.com", desc: "Business cloud platform" },
+                { name: "MicroStrategy", url: "https://microstrategy.com", desc: "Enterprise analytics" },
+                { name: "SAP Analytics Cloud", url: "https://sap.com", desc: "Integrated planning" },
+                { name: "Oracle Analytics Cloud", url: "https://oracle.com", desc: "Enterprise BI" }
+            ]},
+            { id: 24, name: "AI Coding Assistants", icon: "💻", desc: "AI code completion, pair programming, and developer productivity tools", count: 20, tools: [
+                { name: "GitHub Copilot", url: "https://github.com/features/copilot", desc: "Enterprise standard, IP indemnity" },
+                { name: "Cursor", url: "https://cursor.com", desc: "AI-native IDE, multi-file reasoning" },
+                { name: "Windsurf", url: "https://windsurf.com", desc: "Cascade agentic engine" },
+                { name: "Claude Code", url: "https://claude.ai/code", desc: "Deep reasoning, terminal-based" },
+                { name: "Tabnine", url: "https://tabnine.com", desc: "Privacy-first, air-gapped deployment" },
+                { name: "Amazon Q Developer", url: "https://aws.amazon.com/q/developer", desc: "AWS-native coding" },
+                { name: "JetBrains AI Assistant", url: "https://jetbrains.com", desc: "Deep IDE integration" },
+                { name: "Google Gemini Code Assist", url: "https://gemini.google.com", desc: "2M token context" },
+                { name: "Continue.dev", url: "https://continue.dev", desc: "Open-source, bring-your-own-model" },
+                { name: "Replit Ghostwriter", url: "https://replit.com", desc: "Browser-based AI coding" },
+                { name: "Sourcegraph Cody", url: "https://sourcegraph.com/cody", desc: "Code intelligence" },
+                { name: "Codeium", url: "https://codeium.com", desc: "Free AI code completion" },
+                { name: "Aider", url: "https://aider.chat", desc: "Terminal AI pair programming" },
+                { name: "Supermaven", url: "https://supermaven.com", desc: "Fast AI code completion" },
+                { name: "Poolside", url: "https://poolside.ai", desc: "AI for software development" },
+                { name: "Mutable.ai", url: "https://mutable.ai", desc: "AI code assistant" },
+                { name: "Safurai", url: "https://safurai.com", desc: "AI coding helper" },
+                { name: "CodeGeeX", url: "https://codegeex.cn", desc: "Multilingual code generation" },
+                { name: "Blackbox AI", url: "https://blackbox.ai", desc: "Code search and generation" },
+                { name: "Bito AI", url: "https://bito.ai", desc: "AI code review and generation" }
+            ]},
+            { id: 25, name: "No-Code/Low-Code App Builders", icon: "🏗️", desc: "AI-powered app builders, visual development, and no-code platforms", count: 20, tools: [
+                { name: "Bubble", url: "https://bubble.io", desc: "Full-stack no-code platform" },
+                { name: "Webflow", url: "https://webflow.com", desc: "Visual web development" },
+                { name: "FlutterFlow", url: "https://flutterflow.io", desc: "Flutter app builder" },
+                { name: "Adalo", url: "https://adalo.com", desc: "Mobile app builder" },
+                { name: "Glide", url: "https://glideapps.com", desc: "Apps from spreadsheets" },
+                { name: "Softr", url: "https://softr.io", desc: "Web apps from Airtable" },
+                { name: "OutSystems", url: "https://outsystems.com", desc: "Enterprise low-code" },
+                { name: "Mendix", url: "https://mendix.com", desc: "Siemens low-code platform" },
+                { name: "Microsoft Power Apps", url: "https://powerapps.microsoft.com", desc: "Business app builder" },
+                { name: "Salesforce Lightning", url: "https://salesforce.com", desc: "CRM app builder" },
+                { name: "Appian", url: "https://appian.com", desc: "Low-code automation" },
+                { name: "Retool", url: "https://retool.com", desc: "Internal tool builder" },
+                { name: "Budibase", url: "https://budibase.com", desc: "Open-source low-code" },
+                { name: "ToolJet", url: "https://tooljet.com", desc: "Open-source Retool alternative" },
+                { name: "Appsmith", url: "https://appsmith.com", desc: "Open-source internal tools" },
+                { name: "Framer", url: "https://framer.com", desc: "Design to website" },
+                { name: "Wix ADI", url: "https://wix.com", desc: "AI website builder" },
+                { name: "Squarespace AI", url: "https://squarespace.com", desc: "AI website design" },
+                { name: "Dorik", url: "https://dorik.com", desc: "No-code website builder" },
+                { name: "Carrd", url: "https://carrd.co", desc: "Simple landing pages" }
+            ]},
+            { id: 26, name: "Autonomous Agents", icon: "🤖", desc: "AI agents, autonomous task executors, and multi-agent frameworks", count: 20, tools: [
+                { name: "AutoGPT", url: "https://github.com/Significant-Gravitas/AutoGPT", desc: "Open-source autonomous agent" },
+                { name: "BabyAGI", url: "https://github.com/yoheinakajima/babyagi", desc: "Task-driven autonomous agent" },
+                { name: "AgentGPT", url: "https://agentgpt.reworkd.ai", desc: "Browser-based AutoGPT" },
+                { name: "CrewAI", url: "https://crewai.com", desc: "Multi-agent framework" },
+                { name: "LangChain Agents", url: "https://langchain.com", desc: "Framework for agent building" },
+                { name: "LangGraph", url: "https://langchain.com", desc: "Stateful agent workflows" },
+                { name: "Microsoft AutoGen", url: "https://microsoft.github.io/autogen", desc: "Multi-agent conversation" },
+                { name: "OpenAI Assistants API", url: "https://openai.com", desc: "Thread-based agents" },
+                { name: "Devin", url: "https://cognition.ai", desc: "AI software engineer" },
+                { name: "SWE-agent", url: "https://swe-agent.com", desc: "Software engineering agent" },
+                { name: "GitHub Copilot Workspace", url: "https://github.com", desc: "Agentic coding" },
+                { name: "MultiOn", url: "https://multion.ai", desc: "Web action agent" },
+                { name: "Adept AI", url: "https://adept.ai", desc: "General-purpose AI agent" },
+                { name: "Imbue", url: "https://imbue.com", desc: "AI agent for reasoning" },
+                { name: "SuperAGI", url: "https://superagi.com", desc: "Open-source agent framework" },
+                { name: "MetaGPT", url: "https://github.com/geekan/MetaGPT", desc: "Multi-agent software company" },
+                { name: "Camel AI", url: "https://github.com/camel-ai/camel", desc: "Communicative agents" },
+                { name: "BOLAA", url: "https://github.com", desc: "Autonomous agent framework" },
+                { name: "XAgent", url: "https://github.com/OpenBMB/XAgent", desc: "Autonomous agent system" },
+                { name: "GPT Engineer", url: "https://github.com/AntonOsika/gpt-engineer", desc: "AI coding agent" }
+            ]},
+            { id: 27, name: "Software Testing & QA", icon: "🧪", desc: "AI test automation, visual testing, and quality assurance tools", count: 20, tools: [
+                { name: "Testim", url: "https://testim.io", desc: "AI-powered test automation" },
+                { name: "Applitools", url: "https://applitools.com", desc: "Visual AI testing" },
+                { name: "Mabl", url: "https://mabl.com", desc: "Intelligent test automation" },
+                { name: "Functionize", url: "https://functionize.com", desc: "AI test platform" },
+                { name: "Selenium", url: "https://selenium.dev", desc: "Browser automation" },
+                { name: "Cypress", url: "https://cypress.io", desc: "Modern web testing" },
+                { name: "Playwright", url: "https://playwright.dev", desc: "Cross-browser testing" },
+                { name: "Katalon Studio", url: "https://katalon.com", desc: "AI-augmented testing" },
+                { name: "Ranorex", url: "https://ranorex.com", desc: "GUI test automation" },
+                { name: "TestComplete", url: "https://smartbear.com", desc: "Automated UI testing" },
+                { name: "Eggplant", url: "https://keysight.com", desc: "AI-driven test automation" },
+                { name: "Parasoft", url: "https://parasoft.com", desc: "Automated software testing" },
+                { name: "SmartBear TestComplete", url: "https://smartbear.com", desc: "Functional testing" },
+                { name: "Tricentis Tosca", url: "https://tricentis.com", desc: "Model-based testing" },
+                { name: "Leapwork", url: "https://leapwork.com", desc: "No-code test automation" },
+                { name: "Sauce Labs", url: "https://saucelabs.com", desc: "Cloud testing platform" },
+                { name: "BrowserStack", url: "https://browserstack.com", desc: "Cross-browser testing" },
+                { name: "LambdaTest", url: "https://lambdatest.com", desc: "Cloud testing grid" },
+                { name: "Perfecto", url: "https://perforce.com", desc: "Digital testing platform" },
+                { name: "TestProject", url: "https://testproject.io", desc: "Free test automation" }
+            ]},
+            { id: 28, name: "Customer Service Chatbots", icon: "💬", desc: "AI customer support, conversational AI, and chatbot builders", count: 20, tools: [
+                { name: "Intercom Fin", url: "https://intercom.com", desc: "AI customer service" },
+                { name: "Zendesk AI", url: "https://zendesk.com", desc: "Integrated support AI" },
+                { name: "Freshdesk Freddy AI", url: "https://freshworks.com", desc: "Omnichannel support" },
+                { name: "Drift", url: "https://drift.com", desc: "Conversational marketing" },
+                { name: "HubSpot Chatbot", url: "https://hubspot.com", desc: "CRM-integrated chat" },
+                { name: "Tidio", url: "https://tidio.com", desc: "AI chatbot for SMBs" },
+                { name: "LivePerson", url: "https://liveperson.com", desc: "Enterprise conversational AI" },
+                { name: "Ada", url: "https://ada.support", desc: "Automated brand interaction" },
+                { name: "Kore.ai", url: "https://kore.ai", desc: "Enterprise conversational AI" },
+                { name: "Avaamo", url: "https://avaamo.ai", desc: "Conversational AI platform" },
+                { name: "Rasa", url: "https://rasa.com", desc: "Open-source chatbot framework" },
+                { name: "Botpress", url: "https://botpress.com", desc: "Open-source chatbot builder" },
+                { name: "Voiceflow", url: "https://voiceflow.com", desc: "Conversational AI design" },
+                { name: "Landbot", url: "https://landbot.io", desc: "No-code chatbot builder" },
+                { name: "Chatfuel", url: "https://chatfuel.com", desc: "Facebook Messenger bots" },
+                { name: "ManyChat", url: "https://manychat.com", desc: "Instagram/WhatsApp bots" },
+                { name: "Botsify", url: "https://botsify.com", desc: "Multi-platform chatbots" },
+                { name: "Pandorabots", url: "https://pandorabots.com", desc: "AI chatbot platform" },
+                { name: "Inbenta", url: "https://inbenta.com", desc: "NLP customer support" },
+                { name: "Forethought", url: "https://forethought.ai", desc: "AI customer support platform" }
+            ]},
+            { id: 29, name: "Sales & Lead Generation", icon: "💼", desc: "AI sales tools, lead gen platforms, and revenue intelligence solutions", count: 20, tools: [
+                { name: "Apollo.io", url: "https://apollo.io", desc: "All-in-one lead gen platform" },
+                { name: "ZoomInfo", url: "https://zoominfo.com", desc: "Enterprise B2B database" },
+                { name: "Cognism", url: "https://cognism.com", desc: "Compliant global data" },
+                { name: "Clay", url: "https://clay.com", desc: "Multi-source enrichment" },
+                { name: "6sense", url: "https://6sense.com", desc: "Predictive ABM" },
+                { name: "Demandbase", url: "https://demandbase.com", desc: "ABM platform" },
+                { name: "Seamless.AI", url: "https://seamless.ai", desc: "Real-time contact data" },
+                { name: "Outreach", url: "https://outreach.io", desc: "Sales engagement" },
+                { name: "Salesloft", url: "https://salesloft.com", desc: "Revenue orchestration" },
+                { name: "HubSpot Breeze AI", url: "https://hubspot.com", desc: "Predictive scoring" },
+                { name: "Instantly", url: "https://instantly.ai", desc: "Cold email deliverability" },
+                { name: "Lemlist", url: "https://lemlist.com", desc: "Multichannel sequences" },
+                { name: "Reply.io", url: "https://reply.io", desc: "AI sales outreach" },
+                { name: "UpLead", url: "https://uplead.com", desc: "Verified B2B data" },
+                { name: "RocketReach", url: "https://rocketreach.co", desc: "Contact lookup" },
+                { name: "LeadIQ", url: "https://leadiq.com", desc: "LinkedIn prospecting" },
+                { name: "Leadzen.ai", url: "https://leadzen.ai", desc: "Website traffic leads" },
+                { name: "Outplay", url: "https://outplayhq.com", desc: "Multi-channel sales" },
+                { name: "Improvado AI Agent", url: "https://improvado.io", desc: "Account prioritization" },
+                { name: "Origami", url: "https://origami.com", desc: "Real-time prospecting" }
+            ]},
+            { id: 30, name: "HR & Candidate Screening", icon: "👥", desc: "AI recruiting, talent intelligence, and HR automation tools", count: 20, tools: [
+                { name: "HireVue", url: "https://hirevue.com", desc: "AI video interviewing" },
+                { name: "Pymetrics", url: "https://pymetrics.ai", desc: "Neuroscience-based hiring" },
+                { name: "Paradox", url: "https://paradox.ai", desc: "AI recruiting assistant" },
+                { name: "Eightfold AI", url: "https://eightfold.ai", desc: "Talent intelligence" },
+                { name: "Beamery", url: "https://beamery.com", desc: "Talent lifecycle management" },
+                { name: "Textio", url: "https://textio.com", desc: "Inclusive hiring language" },
+                { name: "Hiretual", url: "https://hiretual.com", desc: "AI sourcing platform" },
+                { name: "SeekOut", url: "https://seekout.com", desc: "Talent analytics" },
+                { name: "Entelo", url: "https://entelo.com", desc: "Predictive hiring" },
+                { name: "Gem", url: "https://gem.com", desc: "Recruiting CRM with AI" },
+                { name: "Lever", url: "https://lever.co", desc: "Talent acquisition suite" },
+                { name: "Greenhouse", url: "https://greenhouse.io", desc: "Hiring software" },
+                { name: "Workable", url: "https://workable.com", desc: "AI recruiting" },
+                { name: "SmartRecruiters", url: "https://smartrecruiters.com", desc: "Talent acquisition" },
+                { name: "JazzHR", url: "https://jazzhr.com", desc: "SMB recruiting" },
+                { name: "Breezy HR", url: "https://breezy.hr", desc: "Hiring automation" },
+                { name: "Zoho Recruit", url: "https://zoho.com/recruit", desc: "AI recruitment" },
+                { name: "Manatal", url: "https://manatal.com", desc: "AI recruiting software" },
+                { name: "Recruitee", url: "https://recruitee.com", desc: "Collaborative hiring" },
+                { name: "Freshteam", url: "https://freshteam.com", desc: "HR and recruiting suite" }
+            ]}
+        ];
+
+        const categories3 = [
+            { id: 31, name: "Cybersecurity & Threat Detection", icon: "🔒", desc: "AI security platforms, threat detection, and endpoint protection tools", count: 20, tools: [
+                { name: "CrowdStrike Falcon", url: "https://crowdstrike.com", desc: "Endpoint/XDR with Charlotte AI" },
+                { name: "SentinelOne", url: "https://sentinelone.com", desc: "Autonomous endpoint protection" },
+                { name: "Darktrace", url: "https://darktrace.com", desc: "Self-learning AI security" },
+                { name: "Microsoft Security Copilot", url: "https://microsoft.com", desc: "AI over Microsoft stack" },
+                { name: "Vectra AI", url: "https://vectra.ai", desc: "Network detection and response" },
+                { name: "Palo Alto Cortex XSIAM", url: "https://paloaltonetworks.com", desc: "Converged SOC platform" },
+                { name: "Intezer", url: "https://intezer.com", desc: "Genetic malware analysis" },
+                { name: "HiddenLayer", url: "https://hiddenlayer.com", desc: "AI model security" },
+                { name: "Lasso Security", url: "https://lassosecurity.com", desc: "LLM security gateway" },
+                { name: "UnderDefense MAXI", url: "https://underdefense.com", desc: "Managed threat hunting" },
+                { name: "Elastic Security", url: "https://elastic.co", desc: "Open-source SIEM" },
+                { name: "IBM QRadar", url: "https://ibm.com/qradar", desc: "Enterprise SIEM" },
+                { name: "Exabeam Fusion", url: "https://exabeam.com", desc: "UEBA analytics" },
+                { name: "Cynet 360 AutoXDR", url: "https://cynet.com", desc: "SMB breach protection" },
+                { name: "Splunk Enterprise Security", url: "https://splunk.com", desc: "Security analytics" },
+                { name: "Rapid7 InsightIDR", url: "https://rapid7.com", desc: "XDR and SIEM" },
+                { name: "Fortinet FortiAI", url: "https://fortinet.com", desc: "AI threat detection" },
+                { name: "Check Point Infinity", url: "https://checkpoint.com", desc: "AI security" },
+                { name: "Trend Micro Vision One", url: "https://trendmicro.com", desc: "XDR platform" },
+                { name: "Sophos Intercept X", url: "https://sophos.com", desc: "AI endpoint protection" }
+            ]},
+            { id: 32, name: "Legal Tech & Contract Analysis", icon: "⚖️", desc: "AI legal research, contract analysis, and legal automation tools", count: 20, tools: [
+                { name: "Harvey AI", url: "https://harvey.ai", desc: "Legal AI assistant" },
+                { name: "CoCounsel", url: "https://casetext.com", desc: "AI legal research" },
+                { name: "Lexis+ AI", url: "https://lexisnexis.com", desc: "Legal research platform" },
+                { name: "Westlaw Edge", url: "https://thomsonreuters.com", desc: "AI legal research" },
+                { name: "Kira Systems", url: "https://kirasystems.com", desc: "Contract analysis" },
+                { name: "Luminance", url: "https://luminance.com", desc: "AI due diligence" },
+                { name: "Ironclad", url: "https://ironcladapp.com", desc: "Contract lifecycle management" },
+                { name: "DocuSign AI", url: "https://docusign.com", desc: "Contract analytics" },
+                { name: "Icertis", url: "https://icertis.com", desc: "Enterprise contract management" },
+                { name: "Agiloft", url: "https://agiloft.com", desc: "No-code contract management" },
+                { name: "ContractPodAi", url: "https://contractpodai.com", desc: "Contract lifecycle AI" },
+                { name: "Evisort", url: "https://evisort.com", desc: "AI contract management" },
+                { name: "LinkSquares", url: "https://linksquares.com", desc: "Legal contract analytics" },
+                { name: "SpotDraft", url: "https://spotdraft.com", desc: "Contract automation" },
+                { name: "Juro", url: "https://juro.com", desc: "All-in-one contract automation" },
+                { name: "LawGeex", url: "https://lawgeex.com", desc: "Contract review automation" },
+                { name: "ThoughtRiver", url: "https://thoughtriver.com", desc: "Contract pre-screening" },
+                { name: "LegalOn", url: "https://legalontech.com", desc: "AI contract review" },
+                { name: "Spellbook", url: "https://spellbook.legal", desc: "AI contract drafting" },
+                { name: "Paxton AI", url: "https://paxton.ai", desc: "Legal research and drafting" }
+            ]},
+            { id: 33, name: "Healthcare & Diagnostics", icon: "🏥", desc: "AI medical imaging, diagnostics, and healthcare automation tools", count: 20, tools: [
+                { name: "PathAI", url: "https://pathai.com", desc: "AI pathology diagnosis" },
+                { name: "Zebra Medical Vision", url: "https://zebra-med.com", desc: "Medical imaging AI" },
+                { name: "Aidoc", url: "https://aidoc.com", desc: "Radiology AI" },
+                { name: "Viz.ai", url: "https://viz.ai", desc: "Stroke detection and care" },
+                { name: "Tempus", url: "https://tempus.com", desc: "Precision medicine AI" },
+                { name: "Paige AI", url: "https://paige.ai", desc: "Digital pathology" },
+                { name: "Butterfly Network", url: "https://butterflynetwork.com", desc: "AI ultrasound" },
+                { name: "Caption Health", url: "https://captionhealth.com", desc: "AI-guided ultrasound" },
+                { name: "Cleerly", url: "https://cleerly.com", desc: "Heart disease detection" },
+                { name: "Freenome", url: "https://freenome.com", desc: "Cancer screening" },
+                { name: "Recursion", url: "https://recursion.com", desc: "Drug discovery AI" },
+                { name: "Exscientia", url: "https://exscientia.ai", desc: "AI drug design" },
+                { name: "BenevolentAI", url: "https://benevolent.com", desc: "Target identification" },
+                { name: "Insilico Medicine", url: "https://insilico.com", desc: "Generative AI drug discovery" },
+                { name: "Suki AI", url: "https://suki.ai", desc: "Clinical documentation" },
+                { name: "Nuance DAX", url: "https://nuance.com", desc: "Ambient clinical intelligence" },
+                { name: "Merative", url: "https://merative.com", desc: "Healthcare analytics" },
+                { name: "Google Health AI", url: "https://health.google", desc: "Medical imaging and diagnostics" },
+                { name: "Microsoft Healthcare Bot", url: "https://microsoft.com", desc: "Patient engagement" },
+                { name: "Ada Health", url: "https://ada.com", desc: "Symptom checker AI" }
+            ]},
+            { id: 34, name: "Education & Tutoring", icon: "📚", desc: "AI tutors, learning platforms, and educational assistance tools", count: 20, tools: [
+                { name: "Khan Academy", url: "https://khanacademy.org", desc: "AI tutor" },
+                { name: "Duolingo Max", url: "https://duolingo.com", desc: "AI language learning" },
+                { name: "Coursera AI", url: "https://coursera.org", desc: "Course recommendations" },
+                { name: "Quizlet Q-Chat", url: "https://quizlet.com", desc: "AI study assistant" },
+                { name: "CheggMate", url: "https://chegg.com", desc: "AI homework help" },
+                { name: "Photomath", url: "https://photomath.com", desc: "AI math solver" },
+                { name: "Socratic", url: "https://socratic.org", desc: "AI homework helper" },
+                { name: "Brainly AI", url: "https://brainly.com", desc: "AI study help" },
+                { name: "Course Hero AI", url: "https://coursehero.com", desc: "Study resource AI" },
+                { name: "Gradescope", url: "https://gradescope.com", desc: "AI grading platform" },
+                { name: "Turnitin AI", url: "https://turnitin.com", desc: "Writing feedback" },
+                { name: "Grammarly for Education", url: "https://grammarly.com/education", desc: "Academic writing" },
+                { name: "Century Tech", url: "https://century.tech", desc: "AI teaching platform" },
+                { name: "Squirrel AI", url: "https://squirrelai.com", desc: "Adaptive learning" },
+                { name: "Carnegie Learning", url: "https://carnegielearning.com", desc: "AI math tutoring" },
+                { name: "Aleks", url: "https://aleks.com", desc: "Adaptive learning" },
+                { name: "DreamBox", url: "https://dreambox.com", desc: "Math adaptive learning" },
+                { name: "IXL", url: "https://ixl.com", desc: "Personalized learning platform" },
+                { name: "Pearson AI", url: "https://pearson.com", desc: "Educational AI tools" },
+                { name: "Edmentum", url: "https://edmentum.com", desc: "AI-powered curriculum" }
+            ]},
+            { id: 35, name: "Finance & Credit Scoring", icon: "💰", desc: "AI financial analytics, credit scoring, and trading tools", count: 20, tools: [
+                { name: "GiniMachine", url: "https://ginimachine.com", desc: "No-code ML scoring" },
+                { name: "Zest AI", url: "https://zest.ai", desc: "Fair-lending underwriting" },
+                { name: "Scienaptic AI", url: "https://scienaptic.com", desc: "Managed decisioning" },
+                { name: "Crediwatch", url: "https://crediwatch.com", desc: "Credit risk intelligence" },
+                { name: "Oolka", url: "https://oolka.com", desc: "Personal credit health" },
+                { name: "Upstart", url: "https://upstart.com", desc: "AI lending platform" },
+                { name: "Kensho", url: "https://spglobal.com", desc: "Financial analytics" },
+                { name: "AlphaSense", url: "https://alpha-sense.com", desc: "Market intelligence" },
+                { name: "BloombergGPT", url: "https://bloomberg.com", desc: "Financial NLP" },
+                { name: "Kavout", url: "https://kavout.com", desc: "AI stock analysis" },
+                { name: "Tickeron", url: "https://tickeron.com", desc: "AI trading signals" },
+                { name: "Trade Ideas", url: "https://trade-ideas.com", desc: "AI stock scanning" },
+                { name: "QuantConnect", url: "https://quantconnect.com", desc: "Algorithmic trading" },
+                { name: "Numerai", url: "https://numer.ai", desc: "AI hedge fund" },
+                { name: "Two Sigma", url: "https://twosigma.com", desc: "Quantitative trading" },
+                { name: "Citadel Securities", url: "https://citadelsecurities.com", desc: "AI market making" },
+                { name: "Jane Street", url: "https://janestreet.com", desc: "Quantitative trading" },
+                { name: "Plaid", url: "https://plaid.com", desc: "Financial data connectivity" },
+                { name: "Yodlee", url: "https://yodlee.com", desc: "Financial data aggregation" },
+                { name: "Finicity", url: "https://finicity.com", desc: "Open banking AI" }
+            ]},
+            { id: 36, name: "Travel & Itinerary Planning", icon: "✈️", desc: "AI travel planners, itinerary builders, and trip optimization tools", count: 20, tools: [
+                { name: "Trip Planner AI", url: "https://tripplanner.ai", desc: "Dedicated itinerary builder" },
+                { name: "Wonderplan", url: "https://wonderplan.ai", desc: "Budget-aware trip planning" },
+                { name: "iPlan AI", url: "https://iplan.ai", desc: "Hour-by-hour precision planning" },
+                { name: "ChatGPT", url: "https://chat.openai.com", desc: "Flexible travel research" },
+                { name: "Sigma Browser", url: "https://sigmaos.com", desc: "AI-assisted travel research" },
+                { name: "Google Travel", url: "https://google.com/travel", desc: "AI trip planning" },
+                { name: "TripIt", url: "https://tripit.com", desc: "Itinerary organization" },
+                { name: "Roadtrippers", url: "https://roadtrippers.com", desc: "Route planning" },
+                { name: "Sygic Travel", url: "https://travel.sygic.com", desc: "Trip planning app" },
+                { name: "Wanderlog", url: "https://wanderlog.com", desc: "Collaborative trip planning" },
+                { name: "Tripoto", url: "https://tripoto.com", desc: "AI travel recommendations" },
+                { name: "Hopper", url: "https://hopper.com", desc: "AI price prediction" },
+                { name: "Skyscanner", url: "https://skyscanner.com", desc: "Flight search AI" },
+                { name: "Kayak", url: "https://kayak.com", desc: "Travel search AI" },
+                { name: "Booking.com AI", url: "https://booking.com", desc: "Accommodation recommendations" },
+                { name: "Airbnb AI", url: "https://airbnb.com", desc: "Listing optimization" },
+                { name: "Expedia AI", url: "https://expedia.com", desc: "Travel planning" },
+                { name: "Priceline AI", url: "https://priceline.com", desc: "Deal prediction" },
+                { name: "Rome2rio", url: "https://rome2rio.com", desc: "Multi-modal trip planning" },
+                { name: "Komoot", url: "https://komoot.com", desc: "Outdoor route planning" }
+            ]},
+            { id: 37, name: "Real Estate & Architecture", icon: "🏠", desc: "AI property valuation, 3D scanning, and architectural design tools", count: 20, tools: [
+                { name: "Zillow Zestimate AI", url: "https://zillow.com", desc: "Property valuation" },
+                { name: "Redfin Estimate", url: "https://redfin.com", desc: "AI home valuation" },
+                { name: "HouseCanary", url: "https://housecanary.com", desc: "Real estate analytics" },
+                { name: "Cherre", url: "https://cherre.com", desc: "Real estate data AI" },
+                { name: "VTS", url: "https://vts.com", desc: "Commercial real estate AI" },
+                { name: "Reonomy", url: "https://reonomy.com", desc: "Commercial property data" },
+                { name: "Matterport", url: "https://matterport.com", desc: "3D property scanning" },
+                { name: "Hover", url: "https://hover.to", desc: "AI home measurements" },
+                { name: "Planitar", url: "https://planitar.com", desc: "Floor plan generation" },
+                { name: "RoomSketcher", url: "https://roomsketcher.com", desc: "AI floor plans" },
+                { name: "Planner 5D", url: "https://planner5d.com", desc: "AI home design" },
+                { name: "Homestyler", url: "https://homestyler.com", desc: "Interior design AI" },
+                { name: "DecorMatters", url: "https://decormatters.com", desc: "AI interior design" },
+                { name: "Modsy", url: "https://modsy.com", desc: "Virtual room design" },
+                { name: "Havenly", url: "https://havenly.com", desc: "AI design assistance" },
+                { name: "Spacemaker", url: "https://autodesk.com", desc: "Urban planning AI" },
+                { name: "TestFit", url: "https://testfit.io", desc: "Generative design for real estate" },
+                { name: "Snaptrude", url: "https://snaptrude.com", desc: "AI architecture design" },
+                { name: "Finch 3D", url: "https://finch3d.com", desc: "Architectural optimization" },
+                { name: "Cove.tool", url: "https://cove.tools", desc: "Building performance AI" }
+            ]},
+            { id: 38, name: "Logistics & Supply Chain", icon: "📦", desc: "AI supply chain optimization, route planning, and delivery management tools", count: 20, tools: [
+                { name: "Project44", url: "https://project44.com", desc: "Supply chain visibility" },
+                { name: "FourKites", url: "https://fourkites.com", desc: "Real-time tracking" },
+                { name: "Shippeo", url: "https://shippeo.com", desc: "Transportation visibility" },
+                { name: "FarEye", url: "https://fareye.com", desc: "Delivery orchestration" },
+                { name: "Locus", url: "https://locus.sh", desc: "AI route optimization" },
+                { name: "OptimoRoute", url: "https://optimoroute.com", desc: "Route planning AI" },
+                { name: "Routific", url: "https://routific.com", desc: "Delivery route optimization" },
+                { name: "Onfleet", url: "https://onfleet.com", desc: "Last-mile delivery AI" },
+                { name: "Bringg", url: "https://bringg.com", desc: "Delivery operations" },
+                { name: "Wise Systems", url: "https://wisesystems.com", desc: "AI dispatching" },
+                { name: "DispatchTrack", url: "https://dispatchtrack.com", desc: "Delivery management" },
+                { name: "Descartes", url: "https://descartes.com", desc: "Logistics technology" },
+                { name: "BluJay Solutions", url: "https://blujaysolutions.com", desc: "Supply chain software" },
+                { name: "E2open", url: "https://e2open.com", desc: "Supply chain platform" },
+                { name: "Blue Yonder", url: "https://blueyonder.com", desc: "Supply chain planning" },
+                { name: "o9 Solutions", url: "https://o9solutions.com", desc: "Digital brain for planning" },
+                { name: "Kinaxis", url: "https://kinaxis.com", desc: "Concurrent planning" },
+                { name: "OMP", url: "https://omp.com", desc: "Supply chain optimization" },
+                { name: "ToolsGroup", url: "https://toolsgroup.com", desc: "Demand forecasting" },
+                { name: "RELEX Solutions", url: "https://relexsolutions.com", desc: "Supply chain AI" }
+            ]},
+            { id: 39, name: "Fashion & Apparel", icon: "👗", desc: "AI fashion design, trend forecasting, and visual commerce tools", count: 20, tools: [
+                { name: "Vue.ai", url: "https://vue.ai", desc: "Fashion AI platform" },
+                { name: "Stylumia", url: "https://stylumia.com", desc: "Fashion trend forecasting" },
+                { name: "Heuritech", url: "https://heuritech.com", desc: "Trend prediction" },
+                { name: "Trendalytics", url: "https://trendalytics.co", desc: "Consumer trend AI" },
+                { name: "Syte", url: "https://syte.ai", desc: "Visual search for fashion" },
+                { name: "ViSenze", url: "https://visenze.com", desc: "Visual commerce AI" },
+                { name: "Wide Eyes", url: "https://wide-eyes.it", desc: "Fashion visual AI" },
+                { name: "Pixyle.ai", url: "https://pixyle.ai", desc: "Fashion tagging AI" },
+                { name: "Fashwell", url: "https://fashwell.com", desc: "Visual search and tagging" },
+                { name: "Grailed AI", url: "https://grailed.com", desc: "Fashion marketplace AI" },
+                { name: "The Yes", url: "https://pinterest.com", desc: "AI shopping" },
+                { name: "Stitch Fix", url: "https://stitchfix.com", desc: "AI personal styling" },
+                { name: "Amazon StyleSnap", url: "https://amazon.com", desc: "Visual fashion search" },
+                { name: "Google Lens", url: "https://lens.google.com", desc: "Visual fashion search" },
+                { name: "Zalando AI", url: "https://zalando.com", desc: "Fashion recommendations" },
+                { name: "ASOS AI", url: "https://asos.com", desc: "Size and fit recommendations" },
+                { name: "True Fit", url: "https://truefit.com", desc: "Size recommendation AI" },
+                { name: "Fit Analytics", url: "https://fitanalytics.com", desc: "Fit prediction" },
+                { name: "Bold Metrics", url: "https://boldmetrics.com", desc: "Body data AI" },
+                { name: "3DLOOK", url: "https://3dlook.ai", desc: "Virtual fitting room" }
+            ]},
+            { id: 40, name: "Gaming & NPCs", icon: "🎮", desc: "AI game characters, NPCs, voice actors, and game development tools", count: 20, tools: [
+                { name: "Inworld AI", url: "https://inworld.ai", desc: "AI game characters" },
+                { name: "Convai", url: "https://convai.com", desc: "Conversational NPCs" },
+                { name: "Charisma.ai", url: "https://charisma.ai", desc: "Interactive storytelling" },
+                { name: "Modulate", url: "https://modulate.ai", desc: "Voice moderation and AI voices" },
+                { name: "Replica Studios", url: "https://replicastudios.com", desc: "AI voice actors" },
+                { name: "Sonantic", url: "https://sonantic.io", desc: "AI game voices" },
+                { name: "Oculus Lipsync", url: "https://developer.oculus.com", desc: "Facial animation" },
+                { name: "Speech Graphics", url: "https://speech-graphics.com", desc: "AI facial animation" },
+                { name: "FaceFX", url: "https://facefx.com", desc: "Facial animation middleware" },
+                { name: "CrazyTalk", url: "https://reallusion.com", desc: "2D facial animation" },
+                { name: "NVIDIA ACE", url: "https://nvidia.com", desc: "AI game characters" },
+                { name: "Unity Muse", url: "https://unity.com", desc: "AI game development" },
+                { name: "Unreal Engine AI", url: "https://unrealengine.com", desc: "NPC behavior" },
+                { name: "GameGPT", url: "https://gamegpt.gg", desc: "AI game design" },
+                { name: "Scenario", url: "https://scenario.com", desc: "AI game assets" },
+                { name: "Rosebud AI", url: "https://rosebud.ai", desc: "Game asset generation" },
+                { name: "Promethean AI", url: "https://prometheanai.com", desc: "Game environment creation" },
+                { name: "Hidden Door", url: "https://hiddendoor.co", desc: "AI narrative games" },
+                { name: "AI Dungeon", url: "https://aidungeon.io", desc: "AI text adventures" },
+                { name: "Latitude", url: "https://latitude.io", desc: "AI game storytelling" }
+            ]}
+        ];
+
+        // Merge all categories
+        const allCategories = [...categories, ...categories2, ...categories3];
+
+        // ===== TOP PICKS DATA =====
+        const topPicks = [
+            { name: "ChatGPT", icon: "🤖", desc: "The most versatile AI assistant for any task — writing, coding, research, analysis, and creative brainstorming.", tags: ["Chat", "Coding", "Research", "Writing"], url: "https://chat.openai.com" },
+            { name: "Claude", icon: "🧠", desc: "Exceptional at long-form content, deep reasoning, and document analysis with industry-leading context windows.", tags: ["Writing", "Analysis", "Coding", "Research"], url: "https://claude.ai" },
+            { name: "Midjourney V7", icon: "🎨", desc: "The gold standard for AI art generation with stunning artistic quality and photorealistic outputs.", tags: ["Image Gen", "Art", "Design"], url: "https://midjourney.com" },
+            { name: "GitHub Copilot", icon: "💻", desc: "The enterprise standard for AI coding assistance with IP indemnity and deep IDE integration.", tags: ["Coding", "Development", "Enterprise"], url: "https://github.com/features/copilot" },
+            { name: "Notion AI", icon: "📝", desc: "All-in-one workspace with AI writing, summarization, and knowledge management built right in.", tags: ["Productivity", "Writing", "Notes"], url: "https://notion.so" },
+            { name: "Canva AI", icon: "🖼️", desc: "Design anything with AI — from social posts to presentations, with Magic Design and AI image generation.", tags: ["Design", "Image Gen", "Marketing"], url: "https://canva.com" },
+            { name: "ElevenLabs", icon: "🔊", desc: "The best AI voice synthesis and cloning technology for professional-grade audio content.", tags: ["Voice", "TTS", "Audio"], url: "https://elevenlabs.io" },
+            { name: "Runway", icon: "🎬", desc: "Professional AI video generation and editing with advanced creative controls and model flexibility.", tags: ["Video", "Editing", "Creative"], url: "https://runwayml.com" },
+            { name: "Zapier", icon: "⚡", desc: "Connect 7,000+ apps with AI-powered automation workflows that save hours every day.", tags: ["Automation", "Productivity", "Integration"], url: "https://zapier.com" },
+            { name: "Grammarly", icon: "✅", desc: "The world's most trusted AI writing assistant for grammar, style, tone, and clarity improvements.", tags: ["Writing", "Grammar", "Editing"], url: "https://grammarly.com" },
+            { name: "Synthesia", icon: "👤", desc: "Create professional AI avatar videos in minutes — perfect for training, marketing, and communications.", tags: ["Avatars", "Video", "Enterprise"], url: "https://synthesia.io" },
+            { name: "Perplexity AI", icon: "🔍", desc: "AI search engine that provides cited, accurate answers from real-time web sources.", tags: ["Search", "Research", "Chat"], url: "https://perplexity.ai" }
+        ];
+
+        // ===== RENDER FUNCTIONS =====
+        function renderTopPicks() {
+            const grid = document.getElementById('top-picks-grid');
+            grid.innerHTML = topPicks.map(tool => `
+                <div class="top-pick-card" onclick="window.open('${tool.url}', '_blank')">
+                    <span class="top-pick-badge">TOP PICK</span>
+                    <span class="top-pick-icon">${tool.icon}</span>
+                    <h3>${tool.name}</h3>
+                    <p>${tool.desc}</p>
+                    <div class="top-pick-tags">
+                        ${tool.tags.map(tag => `<span class="top-pick-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCategories(filter = '') {
+            const grid = document.getElementById('categories-grid');
+            const filtered = allCategories.filter(cat => 
+                cat.name.toLowerCase().includes(filter.toLowerCase()) ||
+                cat.desc.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            grid.innerHTML = filtered.map(cat => `
+                <div class="category-card" onclick="openModal(${cat.id})">
+                    <div>
+                        <span class="category-icon">${cat.icon}</span>
+                        <h3>${cat.name}</h3>
+                        <p>${cat.desc}</p>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="category-count">📦 ${cat.count} Tools</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(categoryId) {
+            const cat = allCategories.find(c => c.id === categoryId);
+            if (!cat) return;
+
+            document.getElementById('modal-title').innerHTML = `${cat.icon} ${cat.name}`;
+            const toolsGrid = document.getElementById('tools-grid');
+
+            toolsGrid.innerHTML = cat.tools.map(tool => {
+                const initials = tool.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+                return `
+                    <a href="${tool.url}" target="_blank" class="tool-card">
+                        <div class="tool-logo">${initials}</div>
+                        <h4>${tool.name}</h4>
+                        <p>${tool.desc}</p>
+                        <span class="tool-visit">Open →</span>
+                    </a>
+                `;
+            }).join('');
+
+            document.getElementById('tools-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('tools-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('tools-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('tools-modal')) closeModal();
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        document.getElementById('category-search').addEventListener('input', (e) => {
+            renderCategories(e.target.value);
+        });
+
+        // ===== INIT =====
+        renderTopPicks();
+        renderCategories();
+    </script>
+
+
+</body></html>
